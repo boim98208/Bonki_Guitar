@@ -281,8 +281,12 @@ const var NUMOFKEYSWITCHES = 4;
 		 Globals.g_currArticulationPlaying = PerformanceType.SFX;
 		 
 	 }else if(notePlayed == POWERCHORDSUSKEYSWITCHNOTE){
+		 setSamplerUnmuted(PerformanceType.POWERCHORDSUS);
+	 
 		 Globals.g_currArticulationPlaying = PerformanceType.POWERCHORDSUS;
 	 }else if(notePlayed == POWERCHORDMUTEKEYSWITCHNOTE){
+		 setSamplerUnmuted(PerformanceType.POWERCHORDMUTE);
+	 
 		 Globals.g_currArticulationPlaying = PerformanceType.POWERCHORDMUTE;
 	 }
 	 
@@ -2482,13 +2486,19 @@ inline function concatArrays(arr1, arr2)
  const var AllHarmonicRightSamplers = createAllRightArticSamplerArray(harmonicSamplerName, harmonicSamplerLowestStringNum, harmonicSamplerHighestStringNum);
 
 
-const var powerChordSusSamplerLowestStringNum = NUMOFSTRINGS;
-const var powerChordSusSamplerHighestStringNum = NUMOFSTRINGS - 2;
+const var powerChordSusSamplerLowestStringNum = 1;
+const var powerChordSusSamplerHighestStringNum = NUMOFSTRINGS;
 
 
 const var AllPowerChordSusLeftSamplers = createAllLeftArticSamplerArray(powerChordSusSamplerName, powerChordSusSamplerLowestStringNum, powerChordSusSamplerHighestStringNum);
 
 const var AllPowerChordSusRightSamplers = createAllRightArticSamplerArray(powerChordSusSamplerName, powerChordSusSamplerLowestStringNum, powerChordSusSamplerHighestStringNum); 
+
+
+const var AllPowerChordMuteLeftSamplers = createAllLeftArticSamplerArray("PowerChordMute", powerChordSusSamplerLowestStringNum, powerChordSusSamplerHighestStringNum);
+
+const var AllPowerChordMuteRightSamplers = createAllRightArticSamplerArray("PowerChordMute", powerChordSusSamplerLowestStringNum, powerChordSusSamplerHighestStringNum);
+
 
 Console.print(powerChordSusSamplerHighestStringNum);
 
@@ -2522,6 +2532,8 @@ AllLeftSamplers[PerformanceType.LEGATO] = AllLegatoLeftSamplers;
 AllLeftSamplers[PerformanceType.POWERCHORDSUS] = AllPowerChordSusLeftSamplers;
 AllLeftSamplers[PerformanceType.POWERCHORDMUTE] = AllPowerChordMuteLeftSamplers;
 
+
+Console.print(AllLeftSamplers[PerformanceType.POWERCHORDSUS][7].getId());
 
 
 AllRightSamplers[PerformanceType.SUSTAIN] = AllSusRightSamplers;
