@@ -9,7 +9,7 @@
         <Processor Type="ScriptProcessor" ID="Interface" Bypassed="0" NumAudioFiles="2">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptSlider" id="HandPositionFretForceKnob" value="-1"/>
+            <Control type="ScriptSlider" id="HandPositionFretForceKnob" value="-1.0"/>
             <Control type="ScriptSlider" id="StringForceKnob" value="8.0"/>
             <Control type="ScriptComboBox" id="FrettingEngineComboBox" value="1.0"/>
             <Control type="ScriptButton" id="ResetGlobalRRButton" value="0.0"/>
@@ -69,10 +69,10 @@
             <Control type="ScriptButton" id="NextPageBtn" value="0.0"/>
             <Control type="ScriptButton" id="PrevPageBtn" value="0.0"/>
             <Control type="ScriptButton" id="btnSlot0" value="0"/>
-            <Control type="ScriptComboBox" id="cmbSlot0" value="1.0"/>
+            <Control type="ScriptComboBox" id="cmbSlot0" value="10.0"/>
             <Control type="ScriptButton" id="btnBypassSlot0" value="0"/>
-            <Control type="ScriptButton" id="btnSlot1" value="0"/>
-            <Control type="ScriptComboBox" id="cmbSlot1" value="1.0"/>
+            <Control type="ScriptButton" id="btnSlot1" value="1"/>
+            <Control type="ScriptComboBox" id="cmbSlot1" value="3.0"/>
             <Control type="ScriptButton" id="btnBypassSlot1" value="0"/>
             <Control type="ScriptButton" id="btnSlot2" value="0"/>
             <Control type="ScriptComboBox" id="cmbSlot2" value="1.0"/>
@@ -105,12 +105,12 @@
             <Control type="ScriptSlider" id="knbOverdriveMix" value="0.3300000131130219"/>
             <Control type="ScriptSlider" id="knbOverdriveOutputGain" value="3.576278686523438e-7"/>
             <Control type="ScriptSlider" id="knbAmpMode" value="2.0"/>
-            <Control type="ScriptSlider" id="knbAmpInput" value="7.600000858306885"/>
+            <Control type="ScriptSlider" id="knbAmpInput" value="7.450580596923828e-7"/>
             <Control type="ScriptSlider" id="knbAmpLow" value="1.788139343261719e-7"/>
             <Control type="ScriptSlider" id="knbAmpMid" value="1.788139343261719e-7"/>
             <Control type="ScriptSlider" id="knbAmpHigh" value="1.788139343261719e-7"/>
-            <Control type="ScriptSlider" id="knbAmpPresence" value="0.0"/>
-            <Control type="ScriptSlider" id="knbAmpOutput" value="-8.59999942779541"/>
+            <Control type="ScriptSlider" id="knbAmpPresence" value="0.2000001817941666"/>
+            <Control type="ScriptSlider" id="knbAmpOutput" value="1.700000524520874"/>
             <Control type="ScriptComboBox" id="cmbAmpCleanToneStackMode" value="2.0"/>
             <Control type="ScriptComboBox" id="cmbAmpDirtyToneStackMode" value="2.0"/>
             <Control type="ScriptComboBox" id="cmbAmpDirtyDistortionMode" value="1.0"/>
@@ -160,11 +160,11 @@
             <Control type="ScriptSlider" id="knbPitchShiftPitch" value="-12.0"/>
             <Control type="ScriptSlider" id="knbPitchShiftMix" value="0.0"/>
             <Control type="ScriptSlider" id="knbPitchShiftAlgorithm" value="0.0"/>
-            <Control type="ScriptSlider" id="knbCompThreshold" value="-12.0"/>
-            <Control type="ScriptSlider" id="knbCompRatio" value="10.0"/>
+            <Control type="ScriptSlider" id="knbCompThreshold" value="-18.0"/>
+            <Control type="ScriptSlider" id="knbCompRatio" value="7.0"/>
             <Control type="ScriptSlider" id="knbCompAttack" value="20.0"/>
             <Control type="ScriptSlider" id="knbCompRelease" value="100.0"/>
-            <Control type="ScriptSlider" id="knbCompOutput" value="0.0"/>
+            <Control type="ScriptSlider" id="knbCompOutput" value="5.0"/>
             <Control type="ScriptSlider" id="knbCompMix" value="1.0"/>
             <Control type="ScriptSlider" id="knbMBCLowXOver" value="200.0"/>
             <Control type="ScriptSlider" id="knbMBCHighXOver" value="2500.0"/>
@@ -186,16 +186,16 @@
             <Control type="ScriptSlider" id="knbClipperMix" value="1.0"/>
             <Control type="ScriptButton" id="btnSaveFXPreset" value="0.0"/>
             <Control type="ScriptButton" id="btnLoadFXPreset" value="0.0"/>
-            <Control type="ScriptButton" id="btnDelayComp" value="1"/>
-            <Control type="ScriptButton" id="btnPreEQ" value="1.0"/>
-            <Control type="ScriptButton" id="btnBypassPreEQ" value="0.0"/>
+            <Control type="ScriptButton" id="btnDelayComp" value="0"/>
+            <Control type="ScriptButton" id="btnPreEQ" value="0"/>
+            <Control type="ScriptButton" id="btnBypassPreEQ" value="1.0"/>
             <Control type="ScriptButton" id="btnPostEQ" value="0"/>
             <Control type="ScriptButton" id="btnBypassPostEQ" value="-24.0"/>
             <Control type="ScriptSlider" id="knbGateThreshold" value="-24.0"/>
             <Control type="ScriptSlider" id="knbGateAttack" value="1.0"/>
             <Control type="ScriptSlider" id="knbGateRelease" value="40.0"/>
             <Control type="ScriptButton" id="btnTranspose" value="0.0"/>
-            <Control type="ScriptSlider" id="knbTranspose" value="-3.0"/>
+            <Control type="ScriptSlider" id="knbTranspose" value="0.0"/>
             <Control type="ScriptButton" id="btnOctave" value="0.0"/>
             <Control type="ScriptSlider" id="knbOctave" value="0.0"/>
             <Control type="ScriptSlider" id="knbChugStrength" value="0.0"/>
@@ -203,18 +203,17 @@
             <Control type="ScriptSlider" id="GuitarMorphKnob" value="0.0"/>
             <Control type="ScriptComboBox" id="cmbIr" value="1.0"/>
             <Control type="ScriptSlider" id="PitchBendSmoothingKnob" value="120.3000030517578"/>
-            <Control type="ScriptButton" id="ShowPlayingModeButton" value="0"/>
+            <Control type="ScriptButton" id="ShowPlayingModeButton" value="1"/>
             <Control type="ScriptButton" id="ShowArticulationsButton" value="0"/>
             <Control type="ScriptButton" id="ShowDebugPanelButton" value="0"/>
-            <Control type="ScriptButton" id="ShowFXRackButton" value="1"/>
+            <Control type="ScriptButton" id="ShowFXRackButton" value="0"/>
           </Content>
           <UIData>
             <ContentProperties DeviceType="Desktop">
               <Component type="ScriptImage" id="CreditsBG" x="0" y="-60" width="1020"
                          height="800" fileName="{PROJECT_FOLDER}Credits_BG.png" scale="0.699999988079071"/>
               <Component type="ScriptImage" id="PlayingModeBG" x="0" y="-60" width="1020"
-                         height="800" fileName="{PROJECT_FOLDER}Empty_BG.png" scale="0.699999988079071"
-                         visible="0">
+                         height="800" fileName="{PROJECT_FOLDER}Empty_BG.png" scale="0.699999988079071">
                 <Component type="ScriptImage" id="PlayingModeGuitarImg" x="10" y="160" width="1006"
                            height="314" parentComponent="PlayingModeBG" fileName="{PROJECT_FOLDER}Bonki_GuitarRender.png"/>
                 <Component type="ScriptPanel" id="StringFretMarkersPnl" x="0" y="0" width="1020"
@@ -306,7 +305,7 @@
                              height="54" parentComponent="StringFretMarkersPnl" itemColour="0"
                              itemColour2="0" textColour="16777215" bgColour="16777215">
                     <Component type="ScriptImage" id="String7Fret0Marker" x="194" y="21" width="11"
-                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
+                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret1Marker" x="212" y="21" width="11"
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
@@ -315,7 +314,7 @@
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret3Marker" x="286" y="21" width="11"
-                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
+                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret4Marker" x="320" y="22" width="11"
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
@@ -327,22 +326,22 @@
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret7Marker" x="409" y="23" width="11"
-                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
+                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret8Marker" x="434" y="23" width="11"
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret9Marker" x="459" y="23" width="11"
-                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
+                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret10Marker" x="481" y="23" width="11"
-                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
+                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret11Marker" x="503" y="23" width="11"
-                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
+                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Legatoup.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret12Marker" x="526" y="24" width="11"
-                               height="27" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
+                               height="27" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Legatoup.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret13Marker" x="545" y="24" width="11"
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
@@ -351,7 +350,7 @@
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret15Marker" x="580" y="24" width="11"
-                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
+                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
                                parentComponent="String7FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String7Fret16Marker" x="596" y="24" width="11"
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
@@ -558,7 +557,7 @@
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String4FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String4Fret2Marker" x="255" y="20" width="11"
-                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator_Mute.png"
+                               height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
                                parentComponent="String4FretMarkers" text="" visible="0"/>
                     <Component type="ScriptImage" id="String4Fret3Marker" x="289" y="20" width="11"
                                height="12" fileName="{PROJECT_FOLDER}PlayingMode_FretIndicator.png"
@@ -879,8 +878,8 @@
                 </Component>
                 <Component type="ScriptLabel" id="CurrArticulationPlayingLabel" x="530"
                            y="490" width="100" height="34" parentComponent="PlayingModeBG"
-                           text="Mute" textColour="4278190080" fontName="Shehroz" fontSize="18.0"
-                           alignment="left"/>
+                           text="Power Chord Mute" textColour="4278190080" fontName="Shehroz"
+                           fontSize="18.0" alignment="left"/>
                 <Component type="ScriptLabel" id="ArticulationPlayingLabel" x="430" y="490"
                            width="100" height="34" parentComponent="PlayingModeBG" text="Articulation:"
                            textColour="4278190080" fontName="Shehroz" fontSize="18.0"/>
@@ -892,20 +891,19 @@
                              height="15" width="10" text="FretBorderLowForced"/>
                   <Component type="ScriptImage" id="FretBorderLowForced" x="0" y="25" parentComponent="FretBorderPanel"
                              fileName="{PROJECT_FOLDER}PlayingMode_HandBorder_Forced.png"
-                             scale="0.25" height="15" width="10" visible="0"/>
+                             scale="0.25" height="15" width="10"/>
                   <Component type="ScriptImage" id="FretBorderHigh" x="132" y="25" parentComponent="FretBorderPanel"
                              fileName="{PROJECT_FOLDER}PlayingMode_HandBorder.png" scale="0.25"
                              height="15" width="10" text="FretBorderLowForced"/>
                   <Component type="ScriptImage" id="FretBorderHighForced" x="132" y="25" parentComponent="FretBorderPanel"
                              fileName="{PROJECT_FOLDER}PlayingMode_HandBorder_Forced.png"
-                             scale="0.25" height="15" width="10" visible="0"/>
+                             scale="0.25" height="15" width="10"/>
                   <Component type="ScriptImage" id="FretBorderCenter" x="66" y="23" parentComponent="FretBorderPanel"
                              fileName="{PROJECT_FOLDER}PlayingMode_HandCenter.png" height="15"
                              width="15" text="FretBorderLowForced" scale="0.4000000059604645"/>
                   <Component type="ScriptImage" id="FretBorderCenterForced" x="66" y="23"
                              parentComponent="FretBorderPanel" fileName="{PROJECT_FOLDER}PlayingMode_HandCenter_Forced.png"
-                             height="15" width="15" text="FretBorderLowForced" scale="0.4000000059604645"
-                             visible="0"/>
+                             height="15" width="15" text="FretBorderLowForced" scale="0.4000000059604645"/>
                   <Component type="ScriptImage" id="FretBorderLowForcedRef" x="496" y="25"
                              parentComponent="FretBorderPanel" fileName="{PROJECT_FOLDER}PlayingMode_HandBorder_Forced.png"
                              scale="0.25" height="15" width="10" visible="0"/>
@@ -1111,7 +1109,7 @@
                 <Component type="ScriptImage" id="NerdDetails_BG" x="3" y="3" width="597"
                            height="100" parentComponent="DebugPanel" fileName="{PROJECT_FOLDER}PlayingMode_NerdDetails_BG.png"/>
                 <Component type="ScriptLabel" id="handPositionFretLabel" x="388" y="9" width="39"
-                           fontSize="20.0" height="13" text="0" parentComponent="DebugPanel"
+                           fontSize="20.0" height="13" text="5" parentComponent="DebugPanel"
                            textColour="4278190080"/>
                 <Component type="ScriptLabel" id="String1RRLabel" x="498" y="50" width="100"
                            height="21" parentComponent="DebugPanel" text="-1" textColour="4278190080"
@@ -1371,18 +1369,19 @@
                            itemColour="16777215" editable="0" alignment="left"/>
               </Component>
               <Component type="ScriptImage" id="FXRackBG" x="0" y="-60" width="1020" height="600"
-                         fileName="{PROJECT_FOLDER}Empty_BG.png" scale="0.699999988079071">
+                         fileName="{PROJECT_FOLDER}Empty_BG.png" scale="0.699999988079071"
+                         visible="0">
                 <Component type="ScriptPanel" id="pnlModularNav" x="20" y="348" width="960"
                            height="74" itemColour="0" itemColour2="0" parentComponent="FXRackBG">
                   <Component type="ScriptButton" id="btnSlot0" x="3" y="2" width="98" height="22"
-                             text="1: Empty" parentComponent="pnlModularNav"/>
+                             text="1: Compressor" parentComponent="pnlModularNav"/>
                   <Component type="ScriptComboBox" id="cmbSlot0" x="3" y="25" width="98" height="22"
                              items="Empty&#10;Overdrive&#10;Amp&#10;Cab&#10;Reverb&#10;Delay&#10;Chorus&#10;Ringmod&#10;Pitch Shift&#10;Compressor&#10;Multiband&#10;EQ&#10;Clipper"
                              max="13" parentComponent="pnlModularNav"/>
                   <Component type="ScriptButton" id="btnBypassSlot0" x="3" y="49" width="98"
                              height="20" text="Active" parentComponent="pnlModularNav" tooltip="Bypass Slot 1"/>
                   <Component type="ScriptButton" id="btnSlot1" x="110" y="2" width="98" height="22"
-                             text="2: Empty" parentComponent="pnlModularNav"/>
+                             text="2: Amp" parentComponent="pnlModularNav"/>
                   <Component type="ScriptComboBox" id="cmbSlot1" x="110" y="25" width="98"
                              height="22" items="Empty&#10;Overdrive&#10;Amp&#10;Cab&#10;Reverb&#10;Delay&#10;Chorus&#10;Ringmod&#10;Pitch Shift&#10;Compressor&#10;Multiband&#10;EQ&#10;Clipper"
                              max="13" parentComponent="pnlModularNav"/>
@@ -1510,7 +1509,7 @@
                 </Component>
                 <Component type="ScriptPanel" id="pnlModularB" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
-                           textColour="4278190080" visible="0">
+                           textColour="4278190080">
                   <Component type="ScriptSlider" id="knbAmpMode" parentComponent="pnlModularB"
                              x="15" y="10" width="96" height="60" stepSize="1.0" defaultValue="1.0"
                              max="2.0">
@@ -1584,7 +1583,7 @@
                   <Component type="ScriptButton" id="btnBrowseNAM" parentComponent="pnlModularB"
                              x="15" y="85" width="96" height="30" text="Load NAM" tooltip="Browse and load a Neural Amp Modeler (.nam / .json) model"/>
                   <Component type="ScriptLabel" id="lblNAMName" parentComponent="pnlModularB"
-                             x="15" y="118" width="96" height="24" text="SinMix Soldano SLO100.nam"
+                             x="15" y="118" width="96" height="24" text="Revvolutionary.nam"
                              editable="0" fontStyle="Italic" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbAmpSlim" parentComponent="pnlModularB"
                              x="360" y="85" width="96" height="60" stepSize="0.009999999776482582"
@@ -2176,7 +2175,7 @@
                   </Component>
                 </Component>
                 <Component type="ScriptPanel" id="pnlPreEQ" x="20" y="60" width="1000" height="198"
-                           itemColour="0" itemColour2="0" parentComponent="FXRackBG">
+                           itemColour="0" itemColour2="0" parentComponent="FXRackBG" visible="0">
                   <Component type="ScriptFloatingTile" id="fltPreEQ" x="0" y="0" width="960"
                              height="170" parentComponent="pnlPreEQ" ContentType="DraggableFilterPanel"
                              bgColour="16777215" itemColour="1946122793" itemColour2="4278190080"
@@ -2259,10 +2258,10 @@
                            height="26" text="Load FX" tooltip="Load an FX chain preset file"
                            parentComponent="FXRackBG" isMomentary="1"/>
                 <Component type="ScriptButton" id="btnDelayComp" x="132" y="445" width="96"
-                           height="26" text="PDC: Playback" tooltip="Delay Compensation Mode: Click to toggle between Playback (DAW Grid Alignment) and Live (0ms Low Latency)"
+                           height="26" text="PDC: Live" tooltip="Delay Compensation Mode: Click to toggle between Playback (DAW Grid Alignment) and Live (0ms Low Latency)"
                            parentComponent="FXRackBG"/>
                 <Component type="ScriptLabel" id="lblDelayCompStatus" x="232" y="445" width="70"
-                           height="26" text="20 ms" parentComponent="FXRackBG" editable="0"
+                           height="26" text="0 ms" parentComponent="FXRackBG" editable="0"
                            fontStyle="Bold" textColour="4288256409"/>
                 <Component type="ScriptButton" id="btnPreEQ" x="20" y="342" width="95" height="22"
                            text="Pre EQ" tooltip="View Pre EQ" parentComponent="FXRackBG"/>
@@ -2392,7 +2391,7 @@
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
         <Processor Type="HardcodedMasterFX" ID="transpose" Bypassed="1" Network="transpose"
-                   FreqRatio="0.8408964276313782">
+                   FreqRatio="1.0">
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
@@ -2411,19 +2410,19 @@
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
-        <Processor Type="CurveEq" ID="preEQ" Bypassed="1" NumFilters="1" Band0="-4.602739334106445"
-                   Band1="46.42648315429688" Band2="2.197000026702881" Band3="1.0"
+        <Processor Type="CurveEq" ID="preEQ" Bypassed="0" NumFilters="1" Band0="-7.561643600463867"
+                   Band1="43.75090026855469" Band2="2.197000026702881" Band3="1.0"
                    Band4="4.0" FFTEnabled="1">
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
         <Processor Type="HardcodedMasterFX" ID="modularSlot0" Bypassed="0" Network="slot"
-                   Module="0.0" ODMode="1.0" ODDrive="0.1000000014901161" ODTone="0.7899999618530273"
+                   Module="9.0" ODMode="1.0" ODDrive="0.1000000014901161" ODTone="0.7899999618530273"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="0.3300000131130219" ODOutputGain="3.576278686523438e-7"
-                   ODMono="0.0" AmpMode="2.0" AmpInputGain="7.600000858306885" AmpLow="1.788139343261719e-7"
+                   ODMono="0.0" AmpMode="2.0" AmpInputGain="11.19999980926514" AmpLow="1.788139343261719e-7"
                    AmpMid="1.788139343261719e-7" AmpHigh="1.788139343261719e-7"
-                   AmpPresence="0.0" AmpOutputGain="-8.59999942779541" AmpSlim="1.0"
+                   AmpPresence="0.0" AmpOutputGain="5.364418029785156e-7" AmpSlim="1.0"
                    AmpCleanToneStackMode="1.0" AmpDirtyToneStackMode="1.0" AmpDistortionMode="0.0"
                    AmpMono="0.0" CabMix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0"
                    CabADistance="20000.0" CabADelay="0.0" CabBGain="0.0" CabBPan="0.0"
@@ -2437,8 +2436,8 @@
                    ChorusTone="5900.0" RingmodMode="0.0" RingmodMix="0.4300000071525574"
                    RingmodFrequency="217.0" RingmodDepth="0.5" RingmodLFORate="1.5"
                    RingmodLFODepth="0.5" RingmodFilterFrequency="1100.0" PitchShiftPitch="-12.0"
-                   PitchShiftMix="0.0" PitchShiftAlgorithm="0.0" CompThreshold="-12.0"
-                   CompRatio="10.0" CompAttack="20.0" CompRelease="100.0" CompOutputGain="0.0"
+                   PitchShiftMix="0.0" PitchShiftAlgorithm="0.0" CompThreshold="-18.0"
+                   CompRatio="7.0" CompAttack="20.0" CompRelease="100.0" CompOutputGain="5.0"
                    CompMix="1.0" MBCLowXOver="200.0" MBCHighXOver="2500.0" MBCLowThreshold="-18.0"
                    MBCLowRatio="3.0" MBCLowGain="0.0" MBCMidThreshold="-18.0" MBCMidRatio="3.0"
                    MBCMidGain="0.0" MBCHighThreshold="-18.0" MBCHighRatio="3.0"
@@ -2463,28 +2462,29 @@
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
         <Processor Type="HardcodedMasterFX" ID="modularSlot1" Bypassed="0" Network="slot"
-                   Module="0.0" ODMode="1.0" ODDrive="0.1000000014901161" ODTone="0.7899999618530273"
+                   Module="2.0" ODMode="0.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
-                   ODMix="0.3300000131130219" ODOutputGain="3.576278686523438e-7"
-                   ODMono="0.0" AmpMode="2.0" AmpInputGain="7.600000858306885" AmpLow="1.788139343261719e-7"
-                   AmpMid="1.788139343261719e-7" AmpHigh="1.788139343261719e-7"
-                   AmpPresence="0.0" AmpOutputGain="-8.59999942779541" AmpSlim="1.0"
-                   AmpCleanToneStackMode="1.0" AmpDirtyToneStackMode="1.0" AmpDistortionMode="0.0"
-                   AmpMono="0.0" CabMix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0"
-                   CabADistance="20000.0" CabADelay="0.0" CabBGain="0.0" CabBPan="0.0"
-                   CabBAxis="0.0" CabBDistance="20000.0" CabBDelay="0.0" CabDesignerBypass="0.0"
-                   ReverbMode="0.0" ReverbMix="0.2800000011920929" ReverbPreDelay="0.0"
-                   ReverbRoomSize="1.0" ReverbDecay="0.6600000262260437" ReverbDampingFrequency="20000.0"
-                   ReverbChorusDepth="0.0" DelayMode="0.0" DelayMix="0.25" DelayTime="0.6600000262260437"
-                   DelayFeedback="0.2899999916553497" DelayDamping="5100.0" DelayModulation="0.300000011920929"
-                   DelayStereoWidth="0.5" ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0"
-                   ChorusDepth="0.5" ChorusFeedback="0.3799999952316284" ChorusDelayTime="10.0"
-                   ChorusTone="5900.0" RingmodMode="0.0" RingmodMix="0.4300000071525574"
-                   RingmodFrequency="217.0" RingmodDepth="0.5" RingmodLFORate="1.5"
-                   RingmodLFODepth="0.5" RingmodFilterFrequency="1100.0" PitchShiftPitch="-12.0"
-                   PitchShiftMix="0.0" PitchShiftAlgorithm="0.0" CompThreshold="-12.0"
-                   CompRatio="10.0" CompAttack="20.0" CompRelease="100.0" CompOutputGain="0.0"
-                   CompMix="1.0" MBCLowXOver="200.0" MBCHighXOver="2500.0" MBCLowThreshold="-18.0"
+                   ODMix="0.3300000131130219" ODOutputGain="-2.799999952316284"
+                   ODMono="0.0" AmpMode="2.0" AmpInputGain="7.450580596923828e-7"
+                   AmpLow="1.788139343261719e-7" AmpMid="1.788139343261719e-7" AmpHigh="1.788139343261719e-7"
+                   AmpPresence="0.2000001817941666" AmpOutputGain="1.700000524520874"
+                   AmpSlim="1.0" AmpCleanToneStackMode="1.0" AmpDirtyToneStackMode="1.0"
+                   AmpDistortionMode="0.0" AmpMono="0.0" CabMix="0.0" CabAGain="0.0"
+                   CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0" CabADelay="0.0"
+                   CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+                   CabBDelay="0.0" CabDesignerBypass="0.0" ReverbMode="0.0" ReverbMix="0.2800000011920929"
+                   ReverbPreDelay="0.0" ReverbRoomSize="1.0" ReverbDecay="0.6600000262260437"
+                   ReverbDampingFrequency="20000.0" ReverbChorusDepth="0.0" DelayMode="0.0"
+                   DelayMix="0.25" DelayTime="0.6600000262260437" DelayFeedback="0.2899999916553497"
+                   DelayDamping="5100.0" DelayModulation="0.300000011920929" DelayStereoWidth="0.5"
+                   ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                   ChorusFeedback="0.3799999952316284" ChorusDelayTime="10.0" ChorusTone="5900.0"
+                   RingmodMode="0.0" RingmodMix="0.4300000071525574" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0" PitchShiftPitch="-12.0" PitchShiftMix="0.0"
+                   PitchShiftAlgorithm="0.0" CompThreshold="-12.0" CompRatio="10.0"
+                   CompAttack="20.0" CompRelease="100.0" CompOutputGain="0.0" CompMix="1.0"
+                   MBCLowXOver="200.0" MBCHighXOver="2500.0" MBCLowThreshold="-18.0"
                    MBCLowRatio="3.0" MBCLowGain="0.0" MBCMidThreshold="-18.0" MBCMidRatio="3.0"
                    MBCMidGain="0.0" MBCHighThreshold="-18.0" MBCHighRatio="3.0"
                    MBCHighGain="0.0" MBCAttack="20.0" MBCRelease="100.0" MBCMix="1.0"
@@ -2779,9 +2779,9 @@
                    Module="0.0" ODMode="1.0" ODDrive="0.1000000014901161" ODTone="0.7899999618530273"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="0.3300000131130219" ODOutputGain="3.576278686523438e-7"
-                   ODMono="0.0" AmpMode="2.0" AmpInputGain="7.600000858306885" AmpLow="1.788139343261719e-7"
+                   ODMono="0.0" AmpMode="2.0" AmpInputGain="11.19999980926514" AmpLow="1.788139343261719e-7"
                    AmpMid="1.788139343261719e-7" AmpHigh="1.788139343261719e-7"
-                   AmpPresence="0.0" AmpOutputGain="-8.59999942779541" AmpSlim="1.0"
+                   AmpPresence="0.0" AmpOutputGain="5.364418029785156e-7" AmpSlim="1.0"
                    AmpCleanToneStackMode="1.0" AmpDirtyToneStackMode="1.0" AmpDistortionMode="0.0"
                    AmpMono="0.0" CabMix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0"
                    CabADistance="20000.0" CabADelay="0.0" CabBGain="0.0" CabBPan="0.0"
@@ -2795,11 +2795,11 @@
                    ChorusTone="5900.0" RingmodMode="0.0" RingmodMix="0.4300000071525574"
                    RingmodFrequency="217.0" RingmodDepth="0.5" RingmodLFORate="1.5"
                    RingmodLFODepth="0.5" RingmodFilterFrequency="1100.0" PitchShiftPitch="-12.0"
-                   PitchShiftMix="0.0" PitchShiftAlgorithm="0.0" CompThreshold="-12.0"
-                   CompRatio="10.0" CompAttack="20.0" CompRelease="100.0" CompOutputGain="0.0"
-                   CompMix="1.0" MBCLowXOver="200.0" MBCHighXOver="2500.0" MBCLowThreshold="-18.0"
-                   MBCLowRatio="3.0" MBCLowGain="0.0" MBCMidThreshold="-18.0" MBCMidRatio="3.0"
-                   MBCMidGain="0.0" MBCHighThreshold="-18.0" MBCHighRatio="3.0"
+                   PitchShiftMix="0.0" PitchShiftAlgorithm="0.0" CompThreshold="-13.5"
+                   CompRatio="5.900000095367432" CompAttack="20.0" CompRelease="100.0"
+                   CompOutputGain="5.0" CompMix="1.0" MBCLowXOver="200.0" MBCHighXOver="2500.0"
+                   MBCLowThreshold="-18.0" MBCLowRatio="3.0" MBCLowGain="0.0" MBCMidThreshold="-18.0"
+                   MBCMidRatio="3.0" MBCMidGain="0.0" MBCHighThreshold="-18.0" MBCHighRatio="3.0"
                    MBCHighGain="0.0" MBCAttack="20.0" MBCRelease="100.0" MBCMix="1.0"
                    ClipperGain="0.0" ClipperCeiling="0.0" ClipperOutputGain="0.0"
                    ClipperMix="1.0">
@@ -2822,11 +2822,11 @@
         </Processor>
         <Processor Type="CurveEq" ID="postEQ" Bypassed="0" NumFilters="4" Band0="-24.0"
                    Band1="2088.4638671875" Band2="6.624799728393555" Band3="1.0"
-                   Band4="4.0" Band5="-3.287670135498047" Band6="5814.46875" Band7="0.4611840844154358"
-                   Band8="1.0" Band9="4.0" Band10="-13.80822086334229" Band11="261.5600280761719"
-                   Band12="4.13575553894043" Band13="1.0" Band14="4.0" Band15="-5.589039325714111"
-                   Band16="103.4614639282227" Band17="2.688138484954834" Band18="1.0"
-                   Band19="4.0" FFTEnabled="1">
+                   Band4="4.0" Band5="1.643834829330444" Band6="5125.4306640625"
+                   Band7="0.4611840844154358" Band8="1.0" Band9="4.0" Band10="-13.15068817138672"
+                   Band11="290.191162109375" Band12="4.13575553894043" Band13="1.0"
+                   Band14="4.0" Band15="-5.589039325714111" Band16="103.4614639282227"
+                   Band17="2.688138484954834" Band18="1.0" Band19="4.0" FFTEnabled="1">
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
@@ -2983,7 +2983,7 @@
                         <Processor Type="AHDSR" ID="SourceSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="14.22999954223633" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -4890,7 +4890,7 @@
                     <Processor Type="MidiMuter" ID="LeftMuteContainerMute" Bypassed="0">
                       <ChildProcessors/>
                       <Content>
-                        <Control type="ScriptButton" id="ignoreButton" value="0.0"/>
+                        <Control type="ScriptButton" id="ignoreButton" value="1.0"/>
                         <Control type="ScriptButton" id="fixStuckNotes" value="1.0"/>
                       </Content>
                     </Processor>
@@ -10767,7 +10767,7 @@
                           <Content>
                             <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
                             <Control type="ScriptSlider" id="Time" value="4.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="36...............vO...v8....9iHamuO...f+.....fwJGxO"/>
+                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="36...............vOZlYN9....9iHamuO...f+.....fwJGxO"/>
                           </Content>
                         </Processor>
                       </ChildProcessors>
@@ -12309,7 +12309,7 @@
                     <Processor Type="MidiMuter" ID="LeftPowerChordMuteContainerMute" Bypassed="0">
                       <ChildProcessors/>
                       <Content>
-                        <Control type="ScriptButton" id="ignoreButton" value="1.0"/>
+                        <Control type="ScriptButton" id="ignoreButton" value="0.0"/>
                         <Control type="ScriptButton" id="fixStuckNotes" value="1.0"/>
                       </Content>
                     </Processor>
@@ -12323,7 +12323,7 @@
                 </Processor>
                 <Processor Type="EffectChain" ID="FX" Bypassed="0">
                   <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="LeftPowerChordMuteGain" Bypassed="0" Gain="0.0"
+                    <Processor Type="SimpleGain" ID="LeftPowerChordMuteGain" Bypassed="0" Gain="-9.0"
                                Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
                       <ChildProcessors>
                         <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
@@ -12517,7 +12517,7 @@
                         <Processor Type="AHDSR" ID="PowerChordMuteRelAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.2000000029802322"
                                    DecayCurve="1.0" Attack="11.0" AttackLevel="0.0" Hold="10.0"
-                                   Decay="1079.0" Sustain="-100.0" Release="204.0" EcoMode="1.0">
+                                   Decay="1079.0" Sustain="-100.0" Release="70.50258636474609" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -12611,7 +12611,7 @@
                         <Processor Type="AHDSR" ID="PowerChordMuteAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0"
                                    Attack="0.0" AttackLevel="0.0" Hold="10.0" Decay="1.0" Sustain="0.0"
-                                   Release="628.1900024414062" EcoMode="1.0">
+                                   Release="84.289306640625" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -18241,7 +18241,7 @@
                     <Processor Type="MidiMuter" ID="RightMuteContainerMute" Bypassed="0">
                       <ChildProcessors/>
                       <Content>
-                        <Control type="ScriptButton" id="ignoreButton" value="0.0"/>
+                        <Control type="ScriptButton" id="ignoreButton" value="1.0"/>
                         <Control type="ScriptButton" id="fixStuckNotes" value="1.0"/>
                       </Content>
                     </Processor>
@@ -25660,7 +25660,7 @@
                     <Processor Type="MidiMuter" ID="RightPowerChordMuteContainerMute" Bypassed="0">
                       <ChildProcessors/>
                       <Content>
-                        <Control type="ScriptButton" id="ignoreButton" value="1.0"/>
+                        <Control type="ScriptButton" id="ignoreButton" value="0.0"/>
                         <Control type="ScriptButton" id="fixStuckNotes" value="1.0"/>
                       </Content>
                     </Processor>
@@ -25674,7 +25674,7 @@
                 </Processor>
                 <Processor Type="EffectChain" ID="FX" Bypassed="0">
                   <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="RightPowerChordMuteGain" Bypassed="0" Gain="0.0"
+                    <Processor Type="SimpleGain" ID="RightPowerChordMuteGain" Bypassed="0" Gain="-9.0"
                                Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
                       <ChildProcessors>
                         <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
@@ -29603,9 +29603,9 @@
                 Interval="0.01" Converter="37.nT6K8CBGgC..VEFa0U1Pu4lckIGckIG.ADPXiQWZ1UF.ADf..."
                 Attribute="DSPPanel" Inverted="0"/>
     <Controller Controller="1" Channel="-1" Processor="Interface" MacroIndex="-1"
-                Start="0.0" End="3.5" FullStart="0.0" FullEnd="3.5" Skew="0.5532947556651122"
+                Start="0.0" End="1.0" FullStart="0.0" FullEnd="1.0" Skew="1.0"
                 Interval="0.01" Converter="37.nT6K8CBGgC..VEFa0U1Pu4lckIGckIG.ADPXiQWZ1UF.ADf..."
-                Attribute="VibratoDepthKnob" Inverted="0"/>
+                Attribute="IRMixKnob" Inverted="0"/>
     <Controller Controller="2" Channel="-1" Processor="Interface" MacroIndex="-1"
                 Start="0.0" End="127.0" FullStart="0.0" FullEnd="127.0" Skew="0.9887238386782449"
                 Interval="1.0" Converter="37.nT6K8CBGgC..VEFa0U1Pu4lckIGckIG.ADPXiQWZ1UF.ADf..."
