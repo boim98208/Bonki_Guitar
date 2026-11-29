@@ -205,6 +205,7 @@ for(i = 0; i < NUMOFSTRINGS * 2; i++){
  Synth.deferCallbacks(true);
   Content.makeFrontInterface(1020, 600);
 include("AltarFXWiring.js");
+include("PresetManager.js");
  
  
  

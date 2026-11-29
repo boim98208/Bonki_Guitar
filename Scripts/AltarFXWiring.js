@@ -142,7 +142,10 @@ namespace AltarFX
                 Feedback: 0.5,
                 Damping: 5100.0,
                 Modulation: 0.3,
-                StereoWidth: 0.5
+                StereoWidth: 0.5,
+                DelayTempoSync: 0,
+                DelayBPM: 120.0,
+                DelayNoteIndex: 10
             },
             chorus: {
                 ChorusMix: 0.5,
@@ -355,6 +358,10 @@ namespace AltarFX
     const var knbDelayDamping = Content.getComponent("knbDelayDamping");
     const var knbDelayModulation = Content.getComponent("knbDelayModulation");
     const var knbDelayStereoWidth = Content.getComponent("knbDelayStereoWidth");
+    const var btnDelayTempoSync = Content.getComponent("btnDelayTempoSync");
+    const var knbDelayNote = Content.getComponent("knbDelayNote");
+    const var lblDelayNoteValue = Content.getComponent("lblDelayNoteValue");
+    const var lblDelayTempo = Content.getComponent("lblDelayTempo");
 
     // Chorus
     const var knbChorusMix = Content.getComponent("knbChorusMix");
@@ -455,11 +462,19 @@ namespace AltarFX
     inline function onBtnBrowseNAM(component, value)
     {
         if (value)
+        {
+            component.setValue(0);
             FileSystem.browse(FileSystem.getFolder(FileSystem.Samples), false, "*.nam;*.json", onFileSelectedNAM);
+        }
     }
 
     if (btnBrowseNAM != 0)
+    {
+        btnBrowseNAM.set("isMomentary", true);
+        btnBrowseNAM.set("saveInPreset", false);
+        btnBrowseNAM.setValue(0);
         btnBrowseNAM.setControlCallback(onBtnBrowseNAM);
+    }
 
     // Cab IR File Browsing
     inline function onFileSelectedCabA(file)
@@ -750,6 +765,28 @@ namespace AltarFX
             knbDelayDamping.setValue(d.Damping);
             knbDelayModulation.setValue(d.Modulation);
             knbDelayStereoWidth.setValue(d.StereoWidth);
+
+            local isSync = (isDefined(d.DelayTempoSync) && d.DelayTempoSync > 0.5);
+            local bpmVal = isDefined(d.DelayBPM) ? d.DelayBPM : 120.0;
+            local noteIdx = isDefined(d.DelayNoteIndex) ? Math.round(d.DelayNoteIndex) : 10;
+
+            if (btnDelayTempoSync != 0)
+            {
+                btnDelayTempoSync.setValue(isSync ? 1 : 0);
+                btnDelayTempoSync.set("text", isSync ? "Time: Sync" : "Time: Free");
+            }
+            if (lblDelayTempo != 0) lblDelayTempo.set("text", "" + Math.round(bpmVal));
+            if (knbDelayNote != 0)
+            {
+                knbDelayNote.setValue(noteIdx);
+                knbDelayNote.set("visible", isSync);
+            }
+            if (knbDelayDelayTime != 0) knbDelayDelayTime.set("visible", !isSync);
+            if (lblDelayNoteValue != 0)
+            {
+                lblDelayNoteValue.set("visible", isSync);
+                lblDelayNoteValue.set("text", (noteIdx >= 0 && noteIdx < delayNoteNames.length) ? delayNoteNames[noteIdx] : "");
+            }
         }
         else if (modIdx == 6) // Chorus
         {
@@ -1139,6 +1176,7 @@ namespace AltarFX
         if (isUpdatingUI) return;
         slotStates[activeSlot].amp.Mode = v;
         setFXParam(fxSlots[activeSlot], "AmpMode", v);
+        updateModularModeLabels(activeSlot);
 
         if (v == 2.0)
         {
@@ -1222,6 +1260,79 @@ namespace AltarFX
     knbReverbChorusDepth.setControlCallback(onReverbChorusDepth);
 
     // Delay
+    const var delayNoteNames = [
+        "1/32T", "1/32", "1/16T", "1/32D",
+        "1/16",  "1/8T", "1/16D", "1/8",
+        "1/4T",  "1/8D", "1/4",   "1/2T",
+        "1/4D",  "1/2",  "1/1T",  "1/2D",
+        "1/1",   "1/1D"
+    ];
+    const var delayNoteBeats = [
+        1.0 / 12.0, 0.125, 1.0 / 6.0, 0.1875,
+        0.25,       1.0 / 3.0, 0.375, 0.5,
+        2.0 / 3.0,  0.75,  1.0,       4.0 / 3.0,
+        1.5,        2.0,   8.0 / 3.0, 3.0,
+        4.0,        6.0
+    ];
+
+    inline function applySyncedDelayTime(slotIdx)
+    {
+        local d = slotStates[slotIdx].delay;
+        local bpm = (isDefined(d.DelayBPM) && d.DelayBPM >= 20.0 && d.DelayBPM <= 400.0) ? d.DelayBPM : 120.0;
+        local idx = isDefined(d.DelayNoteIndex) ? Math.round(d.DelayNoteIndex) : 10;
+        if (idx < 0) idx = 0;
+        if (idx >= delayNoteBeats.length) idx = delayNoteBeats.length - 1;
+
+        local sec = (60.0 / bpm) * delayNoteBeats[idx];
+        if (sec < 0.05) sec = 0.05;
+        if (sec > 2.0) sec = 2.0;
+
+        d.DelayTime = sec;
+        setFXParam(fxSlots[slotIdx], "DelayTime", sec);
+        if (slotIdx == activeSlot && lblDelayNoteValue != 0)
+            lblDelayNoteValue.set("text", delayNoteNames[idx]);
+    }
+
+    inline function onBtnDelayTempoSync(c, v)
+    {
+        if (isUpdatingUI) return;
+        local isSync = (v > 0.5);
+        slotStates[activeSlot].delay.DelayTempoSync = isSync ? 1 : 0;
+        c.set("text", isSync ? "Time: Sync" : "Time: Free");
+        if (knbDelayDelayTime != 0) knbDelayDelayTime.set("visible", !isSync);
+        if (knbDelayNote != 0) knbDelayNote.set("visible", isSync);
+        if (lblDelayNoteValue != 0) lblDelayNoteValue.set("visible", isSync);
+
+        if (isSync)
+            applySyncedDelayTime(activeSlot);
+        else
+            setFXParam(fxSlots[activeSlot], "DelayTime", slotStates[activeSlot].delay.DelayTime);
+    }
+
+    inline function onDelayNote(c, v)
+    {
+        if (isUpdatingUI) return;
+        slotStates[activeSlot].delay.DelayNoteIndex = Math.round(v);
+        if (slotStates[activeSlot].delay.DelayTempoSync > 0.5)
+            applySyncedDelayTime(activeSlot);
+        else if (lblDelayNoteValue != 0)
+        {
+            local idx = Math.round(v);
+            lblDelayNoteValue.set("text", (idx >= 0 && idx < delayNoteNames.length) ? delayNoteNames[idx] : "");
+        }
+    }
+
+    inline function onDelayTempo(c, v)
+    {
+        local parsed = parseFloat(c.get("text"));
+        if (!isDefined(parsed) || parsed < 20.0 || parsed > 400.0)
+            parsed = 120.0;
+        c.set("text", "" + Math.round(parsed));
+        slotStates[activeSlot].delay.DelayBPM = parsed;
+        if (slotStates[activeSlot].delay.DelayTempoSync > 0.5)
+            applySyncedDelayTime(activeSlot);
+    }
+
     inline function onDelayMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].delay.DelayMode = v; setFXParam(fxSlots[activeSlot], "DelayMode", v);  updateModularModeLabels(activeSlot); }
     inline function onDelayMix(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].delay.Mix = v; setFXParam(fxSlots[activeSlot], "DelayMix", v); }
     inline function onDelayDelayTime(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].delay.DelayTime = v; setFXParam(fxSlots[activeSlot], "DelayTime", v); }
@@ -1237,6 +1348,9 @@ namespace AltarFX
     knbDelayDamping.setControlCallback(onDelayDamping);
     knbDelayModulation.setControlCallback(onDelayModulation);
     knbDelayStereoWidth.setControlCallback(onDelayStereoWidth);
+    if (btnDelayTempoSync != 0) btnDelayTempoSync.setControlCallback(onBtnDelayTempoSync);
+    if (knbDelayNote != 0) knbDelayNote.setControlCallback(onDelayNote);
+    if (lblDelayTempo != 0) lblDelayTempo.setControlCallback(onDelayTempo);
 
     // Chorus
     inline function onChorusMix(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].chorus.ChorusMix = v; setFXParam(fxSlots[activeSlot], "ChorusMix", v); }
@@ -1466,11 +1580,8 @@ namespace AltarFX
     const var btnLoadFXPreset = Content.getComponent("btnLoadFXPreset");
     const var lblFXPresetName = Content.getComponent("lblFXPresetName");
 
-    inline function onFileSavePreset(targetFile)
+    inline function exportFXState()
     {
-        if (!isDefined(targetFile))
-            return;
-
         var preset = {};
         preset.slotStates = slotStates;
         preset.slotBypassed = slotBypassed;
@@ -1490,22 +1601,11 @@ namespace AltarFX
                 eqStates[eqIdx] = slotEQs[eqIdx].exportState();
         }
         preset.slotEQStates = eqStates;
-
-        var success = targetFile.writeObject(preset);
-        if (success)
-        {
-            if (lblFXPresetName != 0)
-                lblFXPresetName.set("text", targetFile.toString(3));
-            Console.print("AltarFX: Saved modular preset to " + targetFile.toString(0));
-        }
+        return preset;
     }
 
-    inline function onFileLoadPreset(file)
+    inline function importFXState(preset)
     {
-        if (!isDefined(file))
-            return;
-
-        var preset = file.loadAsObject();
         if (!isDefined(preset))
             return;
 
@@ -1569,7 +1669,7 @@ namespace AltarFX
                     setSlotBypassed(bpIdx2, false);
             }
 
-            selectSlot(0);
+            selectSlot(activeSlot);
         }
 
         // Restore CurveEQ states
@@ -1584,6 +1684,33 @@ namespace AltarFX
             isDelayCompEnabled = true;
 
         updateDelayCompensation();
+    }
+
+    inline function onFileSavePreset(targetFile)
+    {
+        if (!isDefined(targetFile))
+            return;
+
+        var preset = exportFXState();
+        var success = targetFile.writeObject(preset);
+        if (success)
+        {
+            if (lblFXPresetName != 0)
+                lblFXPresetName.set("text", targetFile.toString(3));
+            Console.print("AltarFX: Saved modular preset to " + targetFile.toString(0));
+        }
+    }
+
+    inline function onFileLoadPreset(file)
+    {
+        if (!isDefined(file))
+            return;
+
+        var preset = file.loadAsObject();
+        if (!isDefined(preset))
+            return;
+
+        importFXState(preset);
 
         if (lblFXPresetName != 0)
             lblFXPresetName.set("text", file.toString(3));
@@ -1593,13 +1720,19 @@ namespace AltarFX
     inline function onBtnSaveFXPreset(c, v)
     {
         if (v)
+        {
+            c.setValue(0);
             FileSystem.browse(FileSystem.getFolder(FileSystem.UserPresets), true, "*.json", onFileSavePreset);
+        }
     }
 
     inline function onBtnLoadFXPreset(c, v)
     {
         if (v)
+        {
+            c.setValue(0);
             FileSystem.browse(FileSystem.getFolder(FileSystem.UserPresets), false, "*.json", onFileLoadPreset);
+        }
     }
 
     if (btnSaveFXPreset != 0)
@@ -1680,6 +1813,22 @@ namespace AltarFX
         Content.getComponent("lblModMode_Clipper")
     ];
 
+    const var lblModModePrefixes = [
+        Content.getComponent("lblModModePrefix_Empty"),
+        Content.getComponent("lblModModePrefix_A"),
+        Content.getComponent("lblModModePrefix_B"),
+        Content.getComponent("lblModModePrefix_C"),
+        Content.getComponent("lblModModePrefix_D"),
+        Content.getComponent("lblModModePrefix_E"),
+        Content.getComponent("lblModModePrefix_F"),
+        Content.getComponent("lblModModePrefix_G"),
+        Content.getComponent("lblModModePrefix_PitchShift"),
+        Content.getComponent("lblModModePrefix_Compressor"),
+        Content.getComponent("lblModModePrefix_Multiband"),
+        Content.getComponent("lblModModePrefix_EQ"),
+        Content.getComponent("lblModModePrefix_Clipper")
+    ];
+
     const var overdriveModeNames = ["Screamer", "Fuzz", "Rat", "Wavefolder", "Bitcrusher", "Glitch"];
     const var ampModeNames = ["Clean", "Dirty", "NAM"];
     const var reverbModeNames = ["Room", "Hall / Chamber", "Spring", "Ambient", "Shimmer"];
@@ -1689,10 +1838,30 @@ namespace AltarFX
 
     inline function syncModularLabelStyles()
     {
-        local masterTitle = lblModTitles[1]; // lblModTitle_A
-        local masterMode = lblModModes[1];   // lblModMode_A
+        local masterPanel = modulePanels[0]; // pnlModularEmpty
+        local panelProps = ["x", "y", "itemColour", "itemColour2", "bgColour", "textColour", "borderRadius", "borderSize"];
+        local masterTitle = lblModTitles[0]; // lblModTitle_Empty
+        local masterMode = lblModModes[0];   // lblModMode_Empty
+        local masterPrefix = lblModModePrefixes[0]; // lblModModePrefix_Empty
         local props = ["x", "y", "width", "height", "fontName", "fontSize", "textColour", "alignment"];
         local i = 0;
+
+        if (masterPanel != 0)
+        {
+            for (i = 1; i < modulePanels.length; i++)
+            {
+                if (modulePanels[i] != 0)
+                {
+                    for (p in panelProps)
+                        modulePanels[i].set(p, masterPanel.get(p));
+                    if (i != 11) // keep pnlModularEQ's 1000x198 size for DraggableFilterPanel
+                    {
+                        modulePanels[i].set("width", masterPanel.get("width"));
+                        modulePanels[i].set("height", masterPanel.get("height"));
+                    }
+                }
+            }
+        }
 
         if (masterTitle != 0)
         {
@@ -1717,6 +1886,29 @@ namespace AltarFX
                 }
             }
         }
+
+        if (masterPrefix != 0)
+        {
+            for (i = 0; i < lblModModePrefixes.length; i++)
+            {
+                if (lblModModePrefixes[i] != 0 && lblModModePrefixes[i] != masterPrefix)
+                {
+                    for (p in props)
+                        lblModModePrefixes[i].set(p, masterPrefix.get(p));
+                }
+            }
+        }
+    }
+
+    const var lbl_knbOverdriveFoldAmount = Content.getComponent("lbl_knbOverdriveFoldAmount");
+    const var lbl_knbOverdriveBits = Content.getComponent("lbl_knbOverdriveBits");
+    const var lbl_knbOverdriveSRReduction = Content.getComponent("lbl_knbOverdriveSRReduction");
+    const var lbl_knbOverdriveCircuitBend = Content.getComponent("lbl_knbOverdriveCircuitBend");
+    const var lbl_knbAmpSlim = Content.getComponent("lbl_knbAmpSlim");
+
+    inline function setCompVis(comp, vis)
+    {
+        if (comp != 0) comp.set("visible", vis);
     }
 
     inline function updateModularModeLabels(slotIdx)
@@ -1734,6 +1926,30 @@ namespace AltarFX
             idx = Math.round(st.amp.Mode);
             lblModModes[2].set("text", (idx >= 0 && idx < ampModeNames.length) ? ampModeNames[idx] : "");
         }
+
+        // Overdrive mode-specific visibility
+        local odMode = Math.round(st.overdrive.Mode);
+        local showFold = (odMode == 3);
+        local showBits = (odMode == 4 || odMode == 5);
+        local showBend = (odMode == 5);
+        setCompVis(knbOverdriveFoldAmount, showFold);
+        setCompVis(lbl_knbOverdriveFoldAmount, showFold);
+        setCompVis(knbOverdriveBits, showBits);
+        setCompVis(lbl_knbOverdriveBits, showBits);
+        setCompVis(knbOverdriveSRReduction, showBits);
+        setCompVis(lbl_knbOverdriveSRReduction, showBits);
+        setCompVis(knbOverdriveCircuitBend, showBend);
+        setCompVis(lbl_knbOverdriveCircuitBend, showBend);
+
+        // Amp mode-specific visibility (0=Clean, 1=Dirty, 2=NAM)
+        local aMode = Math.round(st.amp.Mode);
+        setCompVis(cmbAmpCleanToneStackMode, aMode == 0);
+        setCompVis(cmbAmpDirtyToneStackMode, aMode == 1);
+        setCompVis(cmbAmpDirtyDistortionMode, aMode == 1);
+        setCompVis(btnBrowseNAM, aMode == 2);
+        setCompVis(lblNAMName, aMode == 2);
+        setCompVis(knbAmpSlim, aMode == 2);
+        setCompVis(lbl_knbAmpSlim, aMode == 2);
         if (lblModModes[4] != 0)
         {
             idx = Math.round(st.reverb.ReverbMode);

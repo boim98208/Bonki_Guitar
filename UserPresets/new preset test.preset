@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset Version="1.0.0">
+  <CustomJSON>
+    <controls>
+      <controls id="HandPositionFretForceKnob" value="-1.0"/>
+      <controls id="StringForceKnob" value="8.0"/>
+      <controls id="FrettingEngineComboBox" value="1.0"/>
+      <controls id="VibratoDepthKnob" value="0.0"/>
+      <controls id="VibratoFreqKnob" value="8.5"/>
+      <controls id="PitchBendRangeKnob" value="2.0"/>
+      <controls id="DoubleTrackingBtn" value="1.0"/>
+      <controls id="StrummingModeEnableBtn" value="0.0"/>
+      <controls id="StrumSpeedKnob" value="22.0"/>
+      <controls id="EnableStrumSpeedWithVelBtn" value="0.0"/>
+      <controls id="IRMixKnob" value="0.0"/>
+      <controls id="NeckPickupXFadeKnob" value="0.0"/>
+      <controls id="NeckPositionKnob" value="1.0"/>
+      <controls id="NeckCombDepthKnob" value="0.8500000238418579"/>
+      <controls id="NeckBodyKnob" value="0.0"/>
+      <controls id="NeckToneKnob" value="8000.0"/>
+      <controls id="NeckBiteCutKnob" value="-7.800000190734863"/>
+      <controls id="NeckResonanceKnob" value="2.400000095367432"/>
+      <controls id="NeckGainKnob" value="0.0"/>
+      <controls id="SustainModulatorsAttack" value="20000.0"/>
+      <controls id="SustainModulatorsDecay" value="0.0"/>
+      <controls id="SustainModulatorsSustain" value="0.0"/>
+      <controls id="SustainModulatorsRelease" value="26.8799991607666"/>
+      <controls id="PurgeSustainBtn" value="1.0"/>
+      <controls id="SustainModulatorsVolume" value="0.0"/>
+      <controls id="SustainVelToVolModulatorKnob" value="0.6800000071525574"/>
+      <controls id="MuteModulatorsAttack" value="20000.0"/>
+      <controls id="MuteModulatorsDecay" value="0.0"/>
+      <controls id="MuteModulatorsMute" value="0.0"/>
+      <controls id="MuteModulatorsRelease" value="628.1900024414062"/>
+      <controls id="PurgeMuteBtn" value="1.0"/>
+      <controls id="MuteModulatorsVolume" value="0.0"/>
+      <controls id="MuteVelToVolModulatorKnob" value="0.7519999742507935"/>
+      <controls id="HarmonicModulatorsAttack" value="20000.0"/>
+      <controls id="HarmonicModulatorsDecay" value="0.0"/>
+      <controls id="HarmonicModulatorsHarmonic" value="0.0"/>
+      <controls id="HarmonicModulatorsRelease" value="151.0"/>
+      <controls id="PurgeHarmonicBtn" value="1.0"/>
+      <controls id="HarmonicModulatorsVolume" value="0.0"/>
+      <controls id="HarmonicVelToVolModulatorKnob" value="1.0"/>
+      <controls id="EnableTremStretchButton" value="0.0"/>
+      <controls id="TremoloModulatorsAttack" value="20000.0"/>
+      <controls id="TremoloModulatorsDecay" value="0.0"/>
+      <controls id="TremoloModulatorsTremolo" value="0.0"/>
+      <controls id="TremoloModulatorsRelease" value="90.30000305175781"/>
+      <controls id="TremoloTimestretchKnob" value="1.0"/>
+      <controls id="PurgeTremoloBtn" value="1.0"/>
+      <controls id="TremoloModulatorsVolume" value="0.0"/>
+      <controls id="TremoloVelToVolModulatorKnob" value="1.0"/>
+      <controls id="SFXModulatorsAttack" value="20000.0"/>
+      <controls id="SFXModulatorsDecay" value="0.0"/>
+      <controls id="SFXModulatorsSFX" value="0.0"/>
+      <controls id="SFXModulatorsRelease" value="151.0"/>
+      <controls id="PurgeSFXBtn" value="1.0"/>
+      <controls id="SFXModulatorsVolume" value="0.0"/>
+      <controls id="SFXVelToVolModulatorKnob" value="1.0"/>
+      <controls id="btnDelayComp" value="0"/>
+      <controls id="btnBypassPreEQ" value="1.0"/>
+      <controls id="btnBypassPostEQ" value="-24.0"/>
+      <controls id="knbGateThreshold" value="-24.0"/>
+      <controls id="knbGateAttack" value="1.0"/>
+      <controls id="knbGateRelease" value="40.0"/>
+      <controls id="btnTranspose" value="0.0"/>
+      <controls id="knbTranspose" value="0.0"/>
+      <controls id="btnOctave" value="0.0"/>
+      <controls id="knbOctave" value="0.0"/>
+      <controls id="knbChugStrength" value="0.0"/>
+      <controls id="knbPickStrength" value="0.0"/>
+      <controls id="GuitarMorphKnob" value="0.0"/>
+      <controls id="cmbIr" value="1.0"/>
+      <controls id="PitchBendSmoothingKnob" value="120.3000030517578"/>
+    </controls>
+    <fxState isDelayCompEnabled="0" preEQState="244.3ocQPFjSDCBEF98lJwnq7BndEZU2OSZkl3BMixD2iCDKIHTApZ24cvKzbT7H3MPAl13a0+66mGO9YsytU58VGfGuYrWB3QjlA2aR5qvMWC3gjdmjdOTO1y8do.Pr3tgWZU5fz4AjfH.PM2HJiidPT+44KOaWBTMCN8a5pD3hIvtvWXFb4DHV+rLAt5evIqZa2PM7mz4kt.KnBUv5XAdPFWbQsULx5ruahZRE7nxqhmceCypsIUI.McJsX8bJ8wa9A6PPYd9Vdvo9HlfXbX1A2VYSG2Xj5bpV.oQy8ko9zShIyojf+FqIyp4ufjY0rI7GE5oUhB"
+             postEQState="347.3ocYQ9rRCDCDFeRWWP8hdRPOIHhffPi+sdxRqaAOzR0sHHdZsavFXMoljsZOoBdPvWh9P3CPu6yPeDD7rWzjraZw1bZlu4aF9Q9ZJ3sIRIW.nUa0uKAPK3WMUziDbOb1o.Zd+tboJ3bnR+tQRIIFPHuFo2UilnHBIf7QyA.TIhEWTuqoV+JMzHfyEd9qlCJaD10I74SqYE1axJeehQX+IBKacbPtvvMq+i0wg4BkY9eXcbjSXwWGYcTZ5id7zGEOF0spucFpNVgk1Pj4YLrdumu0LzhmAWri20245UxtrC3AuM5pLONhG13E+LkYPF+OlqUqU.K5lD6ueAjWPLUwEgpHEQm.dU3w8C6vefoq8wvkTIU6MqIjmvMUEAnZGZRbSWdK0W9BdphxtsdjRPeTGk5bMjmJZSp1IhwHI13s.XV01WzzaPJjXiaezu5W9ProGkOD6FB+A.F+FdN">
+      <slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+        <slotStates module="0">
+          <overdrive Mode="0.0" Drive="3.4" Tone="0.06" FoldAmount="1.0" Bits="8.0"
+                     SRReduction="16.0" CircuitBend="0.0" Mix="0.33" OutputGain="-2.8"
+                     Mono="0.0"/>
+          <amp Mode="0.0" InputGain="11.2" Low="4.2" Mid="-1.7" High="3.7" Presence="0.0"
+               OutputGain="-12.1" Slim="1.0" CleanToneStackMode="1.0" DirtyToneStackMode="1.0"
+               DistortionMode="0.0" Mono="0.0" namPath="" namName="No Model"/>
+          <cab Mix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
+               CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
+               CabBDelay="0.0" CabDesignerBypass="0.0" cabAPath="" cabAName=""
+               cabBPath="" cabBName=""/>
+          <reverb ReverbMode="3.0" Mix="0.28" PreDelay="0.0" RoomSize="1.0" Decay="0.66"
+                  DampingFrequency="20000.0" ChorusDepth="0.0"/>
+          <delay DelayMode="2.0" Mix="0.43" DelayTime="0.66" Feedback="0.5" Damping="5100.0"
+                 Modulation="0.3" StereoWidth="0.5" DelayTempoSync="0" DelayBPM="120.0"
+                 DelayNoteIndex="10"/>
+          <chorus ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5"
+                  ChorusFeedback="0.38" ChorusDelayTime="10.0" ChorusTone="5900.0"/>
+          <ringmod RingmodMode="0.0" RingmodMix="0.43" RingmodFrequency="217.0"
+                   RingmodDepth="0.5" RingmodLFORate="1.5" RingmodLFODepth="0.5"
+                   RingmodFilterFrequency="1100.0"/>
+          <pitchshifter Pitch="0.0" Mix="1.0" Algorithm="0.0"/>
+          <compressor Threshold="-18.0" Ratio="4.0" Attack="20.0" Release="100.0" OutputGain="0.0"
+                      Mix="1.0"/>
+          <multiband LowXOver="200.0" HighXOver="2500.0" Attack="20.0" Release="100.0"
+                     Mix="1.0" LowThreshold="-18.0" LowRatio="3.0" LowGain="0.0" MidThreshold="-18.0"
+                     MidRatio="3.0" MidGain="0.0" HighThreshold="-18.0" HighRatio="3.0"
+                     HighGain="0.0"/>
+          <clipper Gain="0.0" Ceiling="0.0" OutputGain="0.0" Mix="1.0"/>
+        </slotStates>
+      </slotStates>
+      <slotBypassed>
+        <slotBypassed value="0"/>
+        <slotBypassed value="0"/>
+        <slotBypassed value="0"/>
+        <slotBypassed value="0"/>
+        <slotBypassed value="0"/>
+        <slotBypassed value="0"/>
+        <slotBypassed value="0"/>
+        <slotBypassed value="0"/>
+        <slotBypassed value="0"/>
+      </slotBypassed>
+      <slotEQStates>
+        <slotEQStates value="290.3ocYQsiSDCCE74MDIniVtEwvxuJhRHQhBPKjUHQoYiEwRF6EaGfTQK2CNHbk3F.1N6Rhhc0al27FMxyBkbEUqkJ.cvxt0T.sWbdq5UZwKvUW5PZtzTbaBj0sln0zZ.glcS6ykLtgpz.JFsC.PFQTmXk6l8OGAdf3gTGwgCD+bgi3noDyG4g+jimZ5I+Sj9gWwoS83roDmOPru+DbXTGx5me0qIHr3fzhmG3bPdwiB728ZBRLNHx3QYd2zxxkEBxib+ueDJpnlYjpJCwPsMPTlrtqpQ9lvNGig6YZlUaOnRxktoD.xaX75EaKbs046jsFl3oqIFE6caUZ60JYqZEMugHDTtudmAtS83DG1EoJputiQ+ZeaVhcXzlk3sKg+rIa5UK"/>
+        <slotEQStates value="290.3ocYQsiSDCCE74MDIniVtEwvxuJhRHQhBPKjUHQoYiEwRF6EaGfTQK2CNHbk3F.1N6Rhhc0al27FMxyBkbEUqkJ.cvxt0T.sWbdq5UZwKvUW5PZtzTbKFx5VSzZZMfPyto84RF2PUZ.Ei1A.HiHpSrxcy9mi.OP7Ppi3vAhetvQbzTh4i7vexwSM8j+IR+vq3zodb1ThyGH12eBNLpCY8yu50DDVbPZwyCbNHu3QA96dMAIFGDY7nLuaZY4xBA4Qt+2OBEUTyLRUkgXn1FHJSV2U0HeSXmiwv8LMypsGTI4R2TB.4MLd8hsEt157cxVCS7z0Dih8tsJs8ZkrUshl2PDBJ2Wuy.2odbhC6hTE0W2wnesuMKwNLZyR71kvezoo5YK"/>
+        <slotEQStates value="291.3ocYQsjSCCCE74FhDrisbKhKkeqHJgDIV.pkTgDKMMVDKYrK1N.cEa4dvAgqD2.v1okDE6UuYdyazHOyUxUTsVp.zQK2rlBnChyaUuRKdAt9JGRyklhESgrMqIZMsFPnI219bIianJMfhQ6A.jQD0IV4tY+yQf6IdH0QLsm3mKcDGOlX1.O7mbxXSO8ehzO7JNarGmOl3hdhC8mfCiZeV+7qNMAgEGjV7r.mCxKdPf+tSSPhwAQFOHy6mVVtrPPdj6+8iPQE0LiTUYHFpsAhxj0apZjuIrywX3dllY01ApjboaJAf7FFud9tBWac9NYqgId5FhQwd2Vk1dsR1pVQyaHBAk6q2If6TONwgcQph5q6Xzu121kXGFscId2R3Ovmfq2s"/>
+        <slotEQStates value="291.3ocYQsjSCCCE74FhDrisbKhokeqHJgDIV.pkTgDKMMVDKYrK1N.YEa4dvAgqD2.v1okTE6UuYdyazHOyUxUTsVp.zQK6VSAzAw4spWoEu.WekCo4RSwhoPV2ZhVSqADZxssOWx3FpRCnXzd..YDQchUta1+bD3AhGRcDGOP7ykNhoiIlsiG9SNYrom9OQ5GdEmM1iyGSbw.wg9SvgQcHqe9UulfvhCRKdVfyA4EuSf+tWSPhwAQFuSl2OsrbYgf7H2+6GghJpYFopxPLTaCDkIq6pZjuIrywX3dllY01CpjboaJAf7FFud91BWac9NYqgId5FhQwd2Vk1dsR1pVQyaHBAk6q2If6TONwgcQph5q6Xzu12lkXGFsYId6R3OfnZnGt"/>
+        <slotEQStates value="290.3ocYQsiSDCCE74MDIniVtEwP3WEQIjHQAnExJjnzrwhXIi8hsCPpnk6AGDtRbC.au6Rhhc0al27FMxybkbIUqkJ.cvh9UT.sWbQm5UZ4KvUW5PZtzTdaJj2uhn0zF.glcS2yULtgpz.JFsC.PNQzjXk6l8OGAdf3gLGwgCD+bgi3noDoi7vexwSM8j+Ix9vq3zodb1ThyGH12eBNLpCY8yuVqIHr3fzhSCbNHu3QA960ZBRLNHx3QYd2rppEkBxib+ueDJprgYjpZCwPsMPTtroutU9lvNGig6YZlU6ZPsjKcSI.Tzx3My2V3Zqy2I6LLwSWSLJ161pz1q0xN0RZQKQHnbe8NCbm5wINrKR0TecGi9091rD6vnMKwaWB+QJU5kK"/>
+        <slotEQStates value="291.3ocYQsjSCCCE74FhDrisbKhgV9rhnDRjXAnVRERrzzXQrjwtX6.zUrk6AGDtRbC.amVRTrW8l4MuQi7LWIWQ0ZoBPGsbyZJfNHNuU8Js3E35qbHMWZJVLCx1rln0zZ.glba6ykLtgpz.JFsG.PFQTmXk6l8OGAtm3gTGww8D+boi3jwDSG3g+jYiM8z+IR+vq3rwdb9XhK5INzeBNLp8Y8yu5zDDVbPZwSCbNHu3AA96NMAIFGDY7fLueZY4xBA4Qt+2OBEUTyLRUkgXn1FHJSVuopQ9lvNGig6YZlUaGnRxktoD.xaX7546Jbs046jsFl3oaHFE6caUZ60JYqZEMugHDTtudm.tS83DG1EoJputiQ+ZeaWhcXz1k3cKg+foNpmt"/>
+        <slotEQStates value="290.3ocYQEjSCCCDbcCQBtwU9EwPo.mHJgDIN.pkTgDGMMVDKYrK1N.8DW4evCguD+.v1okDE6S6L6riF4YtRthp0REfNZ4l0T.cPbdq5UZwKv0W4PZtzTrXFjsYMQqo0.BM411mKYbCUoATLZO.fLhnNwJ2M6eNBbOwCoNhi6I94RGwIiIlNvC+ImN1zY+Sj9gWwYi837wDWzSbn+DbXT6y5me0oIHr3fzhmF3bPdwCB72cZBRLNHx3AYd+zxxkEBxib+ueDJpnlYjpJCwPsMPTlrdSUi7MgcNFC2yzLq1NPkjKcSI.j2v30y2U3Zqy2IaMLwS2PLJ161pz1qUxV0JZdCQHnbe8NAbm5wINrKRUTecGi9091tD6vnsKw6VB+gJx5sK"/>
+        <slotEQStates value="290.3ocYQEjSCCCDbcCQBtwU9EwPgBmHJgDIN.pkTgDGMMVDKYrK1N.8DW4evCguD+.v1okDE6S6L6riF4YtRthp0REfNZ4l0T.cPbdq5UZwKv0W4PZtzTrXFjsYMQqo0.BM411mKYbCUoATLZO.fLhnNwJ2M6eNBbOwCoNhi6I94RGwIiIlNvC+ImN1zy9mH8CuhYi837wDWzSbn+DbXT6y5me0oIHr3fzhmF3bPdwCB72cZBRLNHx3AYd+zxxkEBxib+ueDJpnlYjpJCwPsMPTlrdSUi7MgcNFC2yzLq1NPkjKcSI.j2v30y2U3Zqy2IaMLwS2PLJ161pz1qUxV0JZdCQHnbe8NAbm5wINrKRUTecGi9091tD6vnsKw6VB+sp.5wK"/>
+        <slotEQStates value="290.3ocYQEjSCCCDbcCQBtwU9EwPAJmHJgDIN.pkTgDGMMVDKYrK1N.8DW4evCguD+.v1okDE6S6L6riF4YtRthp0REfNZ4l0T.cPbdq5UZwKv0W4PZtzTrXFjsYMQqo0.BM411mKYbCUoATLZO.fLhnNwJ2M6eNBbOwCoNhi6I94RGwIiIlNvC+ImN1zy9mH8CuhyG6wrwDWzSbn+DbXT6y5me0oIHr3fzhmF3bPdwCB72cZBRLNHx3AYd+zxxkEBxib+ueDJpnlYjpJCwPsMPTlrdSUi7MgcNFC2yzLq1NPkjKcSI.j2v30y2U3Zqy2IaMLwS2PLJ161pz1qUxV0JZdCQHnbe8NAbm5wINrKRUTecGi9091tD6vnsKw6VB+0JO50K"/>
+      </slotEQStates>
+    </fxState>
+  </CustomJSON>
+  <MidiAutomation>
+    <Controller Controller="1" Channel="-1" Processor="Interface" MacroIndex="-1"
+                Start="0.0" End="3.5" FullStart="0.0" FullEnd="3.5" Skew="0.5532947556651122"
+                Interval="0.01" Converter="37.nT6K8CBGgC..VEFa0U1Pu4lckIGckIG.ADPXiQWZ1UF.ADf..."
+                Attribute="DSPPanel" Inverted="0"/>
+    <Controller Controller="1" Channel="-1" Processor="Interface" MacroIndex="-1"
+                Start="0.0" End="1.0" FullStart="0.0" FullEnd="1.0" Skew="1.0"
+                Interval="0.01" Converter="37.nT6K8CBGgC..VEFa0U1Pu4lckIGckIG.ADPXiQWZ1UF.ADf..."
+                Attribute="IRMixKnob" Inverted="0"/>
+    <Controller Controller="2" Channel="-1" Processor="Interface" MacroIndex="-1"
+                Start="0.0" End="127.0" FullStart="0.0" FullEnd="127.0" Skew="0.9887238386782449"
+                Interval="1.0" Converter="37.nT6K8CBGgC..VEFa0U1Pu4lckIGckIG.ADPXiQWZ1UF.ADf..."
+                Attribute="String2Fret15Marker" Inverted="0"/>
+    <Controller Controller="4" Channel="-1" Processor="Interface" MacroIndex="-1"
+                Start="-24.0" End="24.0" FullStart="-24.0" FullEnd="24.0" Skew="0.9421513914112677"
+                Interval="1.0" Converter="37.nT6K8CBGgC..VEFa0U1Pu4lckIGckIG.ADPXiQWZ1UF.ADf..."
+                Attribute="btnBypassPostEQ" Inverted="0"/>
+    <Controller Controller="10" Channel="-1" Processor="Interface" MacroIndex="-1"
+                Start="0.0" End="1.0" FullStart="0.0" FullEnd="1.0" Skew="1.0"
+                Interval="1.0" Converter="53.nT6K8CBKgE..VEFa0U1Pu4lckIGckIG.AHPZzUVayAP.HTvSlYlBO4F.gMFcoYWY.DP.B.."
+                Attribute="String2Fret13Marker" Inverted="0"/>
+    <Controller Controller="30" Channel="-1" Processor="Interface" MacroIndex="-1"
+                Start="0.0" End="1.0" FullStart="0.0" FullEnd="1.0" Skew="1.0"
+                Interval="1.0" Converter="53.nT6K8CBKgE..VEFa0U1Pu4lckIGckIG.AHPZzUVayAP.HTvSlYlBO4F.gMFcoYWY.DP.B.."
+                Attribute="DoubleTrackingBtn" Inverted="0"/>
+  </MidiAutomation>
+  <MPEData Enabled="0"/>
+</Preset>
