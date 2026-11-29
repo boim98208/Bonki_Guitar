@@ -1440,6 +1440,8 @@
                 <Component type="ScriptPanel" id="pnlModularEmpty" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_Empty" x="10" y="142" width="220" height="24" text="Empty" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularEmpty" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_Empty" x="330" y="142" width="300" height="24" text="" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularEmpty" textColour="4278190080"/>
                   <Component type="ScriptLabel" id="lblEmptySlotNotice" x="180" y="65" width="600"
                              height="40" text="Empty Slot - Select an effect module from the dropdown below"
                              editable="0" fontStyle="Bold" textColour="4288256409" fontSize="20.0"
@@ -1448,60 +1450,62 @@
                 <Component type="ScriptPanel" id="pnlModularA" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_A" x="10" y="142" width="220" height="24" text="Overdrive" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularA" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_A" x="330" y="142" width="300" height="24" text="Screamer" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularA" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbOverdriveMode" parentComponent="pnlModularA"
-                             x="20" y="5" width="96" height="60" max="5.0" stepSize="1.0">
+                             x="20" y="5" width="96" height="60" max="5.0" stepSize="1.0" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveMode" x="0" y="38" width="96"
                                height="20" text="OD Mode" editable="0" fontStyle="Bold" parentComponent="knbOverdriveMode"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbOverdriveDrive" parentComponent="pnlModularA"
                              x="130" y="10" width="96" height="60" min="0.1000000014901161"
-                             max="20.0" stepSize="0.1000000014901161" suffix=" dB">
+                             max="20.0" stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveDrive" x="0" y="38" width="96"
                                height="20" text="OD Drive" editable="0" fontStyle="Bold" parentComponent="knbOverdriveDrive"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbOverdriveTone" parentComponent="pnlModularA"
-                             x="245" y="10" width="96" height="60" min="-1.0" stepSize="0.009999999776482582">
+                             x="245" y="10" width="96" height="60" min="-1.0" stepSize="0.009999999776482582" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveTone" x="0" y="38" width="96"
                                height="20" text="OD Tone" editable="0" fontStyle="Bold" parentComponent="knbOverdriveTone"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbOverdriveFoldAmount" parentComponent="pnlModularA"
-                             x="360" y="10" width="96" height="60" min="1.0" max="8.0" stepSize="0.1000000014901161">
+                             x="360" y="10" width="96" height="60" min="1.0" max="8.0" stepSize="0.1000000014901161" showValuePopup="Below" suffix=" x">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveFoldAmount" x="0" y="38"
                                width="96" height="20" text="OD Fold" editable="0" fontStyle="Bold"
                                parentComponent="knbOverdriveFoldAmount" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbOverdriveBits" parentComponent="pnlModularA"
-                             x="475" y="10" width="96" height="60" min="1.0" max="16.0" stepSize="1.0">
+                             x="475" y="10" width="96" height="60" min="1.0" max="16.0" stepSize="1.0" showValuePopup="Below" suffix=" bit">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveBits" x="0" y="38" width="96"
                                height="20" text="OD Bits" editable="0" fontStyle="Bold" parentComponent="knbOverdriveBits"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbOverdriveSRReduction" parentComponent="pnlModularA"
-                             x="590" y="10" width="96" height="60" min="1.0" max="32.0" stepSize="1.0">
+                             x="590" y="10" width="96" height="60" min="1.0" max="32.0" stepSize="1.0" showValuePopup="Below" suffix=" x">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveSRReduction" x="0" y="38"
                                width="96" height="20" text="OD SR Red" editable="0" fontStyle="Bold"
                                parentComponent="knbOverdriveSRReduction" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbOverdriveCircuitBend" parentComponent="pnlModularA"
                              x="705" y="10" width="96" height="60" min="-48.0" max="48.0"
-                             stepSize="1.0">
+                             stepSize="1.0" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveCircuitBend" x="0" y="38"
                                width="96" height="20" text="OD Bend" editable="0" fontStyle="Bold"
                                parentComponent="knbOverdriveCircuitBend" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbOverdriveMix" parentComponent="pnlModularA"
                              x="820" y="10" width="96" height="60" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveMix" x="0" y="38" width="96"
                                height="20" text="OD Mix" editable="0" fontStyle="Bold" parentComponent="knbOverdriveMix"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbOverdriveOutputGain" parentComponent="pnlModularA"
                              x="15" y="85" width="96" height="60" min="-24.0" max="24.0" stepSize="0.1000000014901161"
-                             suffix=" dB">
+                             suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbOverdriveOutputGain" x="0" y="38"
                                width="96" height="20" text="OD Output" editable="0" fontStyle="Bold"
                                parentComponent="knbOverdriveOutputGain" textColour="4278190080"/>
@@ -1510,51 +1514,53 @@
                 <Component type="ScriptPanel" id="pnlModularB" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            textColour="4278190080">
+                  <Component type="ScriptLabel" id="lblModTitle_B" x="10" y="142" width="220" height="24" text="Amp" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularB" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_B" x="330" y="142" width="300" height="24" text="Clean" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularB" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbAmpMode" parentComponent="pnlModularB"
                              x="15" y="10" width="96" height="60" stepSize="1.0" defaultValue="1.0"
-                             max="2.0">
+                             max="2.0" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbAmpMode" x="0" y="38" width="96"
                                height="20" text="Amp Mode" editable="0" fontStyle="Bold" parentComponent="knbAmpMode"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbAmpInput" parentComponent="pnlModularB"
                              x="130" y="10" width="96" height="60" min="-50.0" max="50.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbAmpInput" x="0" y="38" width="96"
                                height="20" text="Amp Input" editable="0" fontStyle="Bold" parentComponent="knbAmpInput"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbAmpLow" parentComponent="pnlModularB"
                              x="245" y="10" width="96" height="60" min="-12.0" max="12.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbAmpLow" x="0" y="38" width="96"
                                height="20" text="Amp Low" editable="0" fontStyle="Bold" parentComponent="knbAmpLow"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbAmpMid" parentComponent="pnlModularB"
                              x="360" y="10" width="96" height="60" min="-12.0" max="12.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbAmpMid" x="0" y="38" width="96"
                                height="20" text="Amp Mid" editable="0" fontStyle="Bold" parentComponent="knbAmpMid"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbAmpHigh" parentComponent="pnlModularB"
                              x="475" y="10" width="96" height="60" min="-12.0" max="12.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbAmpHigh" x="0" y="38" width="96"
                                height="20" text="Amp High" editable="0" fontStyle="Bold" parentComponent="knbAmpHigh"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbAmpPresence" parentComponent="pnlModularB"
                              x="590" y="10" width="96" height="60" min="-12.0" max="12.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbAmpPresence" x="0" y="38" width="96"
                                height="20" text="Amp Presence" editable="0" fontStyle="Bold"
                                parentComponent="knbAmpPresence" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbAmpOutput" parentComponent="pnlModularB"
                              x="705" y="10" width="96" height="60" min="-36.0" max="36.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbAmpOutput" x="0" y="38" width="96"
                                height="20" text="Amp Output" editable="0" fontStyle="Bold" parentComponent="knbAmpOutput"
                                textColour="4278190080"/>
@@ -1587,7 +1593,7 @@
                              editable="0" fontStyle="Italic" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbAmpSlim" parentComponent="pnlModularB"
                              x="360" y="85" width="96" height="60" stepSize="0.009999999776482582"
-                             tooltip="Slim down NAM A2 model (0.0 = Full 8ch, 1.0 = Lite 3ch)">
+                             tooltip="Slim down NAM A2 model (0.0 = Full 8ch, 1.0 = Lite 3ch)" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbAmpSlim" x="0" y="38" width="96"
                                height="20" text="NAM Slim" editable="0" fontStyle="Bold" parentComponent="knbAmpSlim"
                                textColour="4278190080"/>
@@ -1596,75 +1602,77 @@
                 <Component type="ScriptPanel" id="pnlModularC" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_C" x="10" y="142" width="220" height="24" text="Cab" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularC" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_C" x="330" y="142" width="300" height="24" text="" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularC" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbCabMix" parentComponent="pnlModularC"
                              x="15" y="10" width="96" height="60" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCabMix" x="0" y="38" width="96"
                                height="20" text="Cab Mix" editable="0" fontStyle="Bold" parentComponent="knbCabMix"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabAGain" parentComponent="pnlModularC"
                              x="130" y="10" width="96" height="60" min="-100.0" max="12.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCabAGain" x="0" y="38" width="96"
                                height="20" text="Cab A Gain" editable="0" fontStyle="Bold" parentComponent="knbCabAGain"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabAPan" parentComponent="pnlModularC"
-                             x="245" y="10" width="96" height="60" min="-1.0" stepSize="0.009999999776482582">
+                             x="245" y="10" width="96" height="60" min="-1.0" stepSize="0.009999999776482582" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCabAPan" x="0" y="38" width="96"
                                height="20" text="Cab A Pan" editable="0" fontStyle="Bold" parentComponent="knbCabAPan"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabAAxis" parentComponent="pnlModularC"
-                             x="360" y="10" width="96" height="60" min="-6.0" max="0.0" stepSize="0.1000000014901161">
+                             x="360" y="10" width="96" height="60" min="-6.0" max="0.0" stepSize="0.1000000014901161" showValuePopup="Below" suffix=" dB">
                     <Component type="ScriptLabel" id="lbl_knbCabAAxis" x="0" y="38" width="96"
                                height="20" text="Cab A Axis" editable="0" fontStyle="Bold" parentComponent="knbCabAAxis"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabADistance" parentComponent="pnlModularC"
                              x="475" y="10" width="96" height="60" min="6000.0" max="20000.0"
-                             stepSize="100.0">
+                             stepSize="100.0" showValuePopup="Below" suffix=" Hz">
                     <Component type="ScriptLabel" id="lbl_knbCabADistance" x="0" y="38" width="96"
                                height="20" text="Cab A Dist" editable="0" fontStyle="Bold" parentComponent="knbCabADistance"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabADelay" parentComponent="pnlModularC"
                              x="590" y="10" width="96" height="60" max="100.0" stepSize="0.1000000014901161"
-                             suffix=" ms">
+                             suffix=" ms" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCabADelay" x="0" y="38" width="96"
                                height="20" text="Cab A Delay" editable="0" fontStyle="Bold"
                                parentComponent="knbCabADelay" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabBGain" parentComponent="pnlModularC"
                              x="705" y="10" width="96" height="60" min="-100.0" max="12.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCabBGain" x="0" y="38" width="96"
                                height="20" text="Cab B Gain" editable="0" fontStyle="Bold" parentComponent="knbCabBGain"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabBPan" parentComponent="pnlModularC"
-                             x="820" y="10" width="96" height="60" min="-1.0" stepSize="0.009999999776482582">
+                             x="820" y="10" width="96" height="60" min="-1.0" stepSize="0.009999999776482582" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCabBPan" x="0" y="38" width="96"
                                height="20" text="Cab B Pan" editable="0" fontStyle="Bold" parentComponent="knbCabBPan"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabBAxis" parentComponent="pnlModularC"
-                             x="15" y="85" width="96" height="60" min="-6.0" max="0.0" stepSize="0.1000000014901161">
+                             x="15" y="85" width="96" height="60" min="-6.0" max="0.0" stepSize="0.1000000014901161" showValuePopup="Below" suffix=" dB">
                     <Component type="ScriptLabel" id="lbl_knbCabBAxis" x="0" y="38" width="96"
                                height="20" text="Cab B Axis" editable="0" fontStyle="Bold" parentComponent="knbCabBAxis"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabBDistance" parentComponent="pnlModularC"
                              x="130" y="85" width="96" height="60" min="6000.0" max="20000.0"
-                             stepSize="100.0">
+                             stepSize="100.0" showValuePopup="Below" suffix=" Hz">
                     <Component type="ScriptLabel" id="lbl_knbCabBDistance" x="0" y="38" width="96"
                                height="20" text="Cab B Dist" editable="0" fontStyle="Bold" parentComponent="knbCabBDistance"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCabBDelay" parentComponent="pnlModularC"
                              x="245" y="85" width="96" height="60" max="100.0" stepSize="0.1000000014901161"
-                             suffix=" ms">
+                             suffix=" ms" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCabBDelay" x="0" y="38" width="96"
                                height="20" text="Cab B Delay" editable="0" fontStyle="Bold"
                                parentComponent="knbCabBDelay" textColour="4278190080"/>
@@ -1683,49 +1691,51 @@
                 <Component type="ScriptPanel" id="pnlModularD" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_D" x="10" y="142" width="220" height="24" text="Reverb" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularD" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_D" x="330" y="142" width="300" height="24" text="Room" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularD" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbReverbMode" parentComponent="pnlModularD"
                              x="15" y="10" width="96" height="60" max="4.0" stepSize="1.0"
-                             tooltip="Reverb Mode: 0=Room, 1=Hall, 2=Spring, 3=Ambient, 4=Shimmer">
+                             tooltip="Reverb Mode: 0=Room, 1=Hall, 2=Spring, 3=Ambient, 4=Shimmer" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbReverbMode" x="0" y="38" width="96"
                                height="20" text="Reverb Mode" editable="0" fontStyle="Bold"
                                parentComponent="knbReverbMode" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbReverbMix" parentComponent="pnlModularD"
                              x="130" y="10" width="96" height="60" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbReverbMix" x="0" y="38" width="96"
                                height="20" text="Reverb Mix" editable="0" fontStyle="Bold" parentComponent="knbReverbMix"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbReverbPreDelay" parentComponent="pnlModularD"
                              x="245" y="10" width="96" height="60" max="0.2000000029802322"
-                             stepSize="0.001000000047497451" suffix=" s">
+                             stepSize="0.001000000047497451" suffix=" s" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbReverbPreDelay" x="0" y="38" width="96"
                                height="20" text="Pre-Delay" editable="0" fontStyle="Bold" parentComponent="knbReverbPreDelay"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbReverbRoomSize" parentComponent="pnlModularD"
-                             x="360" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="360" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbReverbRoomSize" x="0" y="38" width="96"
                                height="20" text="Room Size" editable="0" fontStyle="Bold" parentComponent="knbReverbRoomSize"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbReverbDecay" parentComponent="pnlModularD"
                              x="475" y="10" width="96" height="60" max="0.9800000190734863"
-                             stepSize="0.009999999776482582">
+                             stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbReverbDecay" x="0" y="38" width="96"
                                height="20" text="Decay" editable="0" fontStyle="Bold" parentComponent="knbReverbDecay"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbReverbDampingFrequency" parentComponent="pnlModularD"
                              x="590" y="10" width="96" height="60" min="500.0" max="20000.0"
-                             stepSize="100.0" suffix=" Hz">
+                             stepSize="100.0" suffix=" Hz" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbReverbDampingFrequency" x="0" y="38"
                                width="96" height="20" text="Damping" editable="0" fontStyle="Bold"
                                parentComponent="knbReverbDampingFrequency" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbReverbChorusDepth" parentComponent="pnlModularD"
-                             x="705" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="705" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbReverbChorusDepth" x="0" y="38"
                                width="96" height="20" text="Rev Chorus" editable="0" fontStyle="Bold"
                                parentComponent="knbReverbChorusDepth" textColour="4278190080"/>
@@ -1734,47 +1744,49 @@
                 <Component type="ScriptPanel" id="pnlModularE" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_E" x="10" y="142" width="220" height="24" text="Delay" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularE" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_E" x="330" y="142" width="300" height="24" text="Digital" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularE" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbDelayMode" parentComponent="pnlModularE"
-                             x="15" y="10" width="96" height="60" max="2.0" stepSize="1.0">
+                             x="15" y="10" width="96" height="60" max="2.0" stepSize="1.0" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbDelayMode" x="0" y="38" width="96"
                                height="20" text="Delay Mode" editable="0" fontStyle="Bold" parentComponent="knbDelayMode"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbDelayMix" parentComponent="pnlModularE"
                              x="130" y="10" width="96" height="60" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbDelayMix" x="0" y="38" width="96"
                                height="20" text="Delay Mix" editable="0" fontStyle="Bold" parentComponent="knbDelayMix"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbDelayDelayTime" parentComponent="pnlModularE"
                              x="245" y="10" width="96" height="60" min="0.05000000074505806"
-                             max="2.0" stepSize="0.009999999776482582" suffix=" s">
+                             max="2.0" stepSize="0.009999999776482582" suffix=" s" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbDelayDelayTime" x="0" y="38" width="96"
                                height="20" text="Delay Time" editable="0" fontStyle="Bold" parentComponent="knbDelayDelayTime"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbDelayFeedback" parentComponent="pnlModularE"
-                             x="360" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="360" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbDelayFeedback" x="0" y="38" width="96"
                                height="20" text="Feedback" editable="0" fontStyle="Bold" parentComponent="knbDelayFeedback"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbDelayDamping" parentComponent="pnlModularE"
                              x="475" y="10" width="96" height="60" min="500.0" max="20000.0"
-                             stepSize="100.0" suffix=" Hz">
+                             stepSize="100.0" suffix=" Hz" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbDelayDamping" x="0" y="38" width="96"
                                height="20" text="Delay Damp" editable="0" fontStyle="Bold" parentComponent="knbDelayDamping"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbDelayModulation" parentComponent="pnlModularE"
-                             x="590" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="590" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbDelayModulation" x="0" y="38" width="96"
                                height="20" text="Delay Mod" editable="0" fontStyle="Bold" parentComponent="knbDelayModulation"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbDelayStereoWidth" parentComponent="pnlModularE"
-                             x="705" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="705" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbDelayStereoWidth" x="0" y="38"
                                width="96" height="20" text="Stereo Width" editable="0" fontStyle="Bold"
                                parentComponent="knbDelayStereoWidth" textColour="4278190080"/>
@@ -1783,48 +1795,50 @@
                 <Component type="ScriptPanel" id="pnlModularF" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_F" x="10" y="142" width="220" height="24" text="Chorus" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularF" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_F" x="330" y="142" width="300" height="24" text="" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularF" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbChorusMix" parentComponent="pnlModularF"
                              x="15" y="10" width="96" height="60" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbChorusMix" x="0" y="38" width="96"
                                height="20" text="Chorus Mix" editable="0" fontStyle="Bold" parentComponent="knbChorusMix"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbChorusVoices" parentComponent="pnlModularF"
-                             x="130" y="10" width="96" height="60" min="1.0" max="4.0" stepSize="1.0">
+                             x="130" y="10" width="96" height="60" min="1.0" max="4.0" stepSize="1.0" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbChorusVoices" x="0" y="38" width="96"
                                height="20" text="Voices" editable="0" fontStyle="Bold" parentComponent="knbChorusVoices"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbChorusRate" parentComponent="pnlModularF"
                              x="245" y="10" width="96" height="60" min="0.1000000014901161"
-                             max="10.0" stepSize="0.1000000014901161" suffix=" Hz">
+                             max="10.0" stepSize="0.1000000014901161" suffix=" Hz" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbChorusRate" x="0" y="38" width="96"
                                height="20" text="Chorus Rate" editable="0" fontStyle="Bold"
                                parentComponent="knbChorusRate" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbChorusDepth" parentComponent="pnlModularF"
-                             x="360" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="360" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbChorusDepth" x="0" y="38" width="96"
                                height="20" text="Chorus Depth" editable="0" fontStyle="Bold"
                                parentComponent="knbChorusDepth" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbChorusFeedback" parentComponent="pnlModularF"
-                             x="475" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="475" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbChorusFeedback" x="0" y="38" width="96"
                                height="20" text="Chorus Fbk" editable="0" fontStyle="Bold" parentComponent="knbChorusFeedback"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbChorusDelayTime" parentComponent="pnlModularF"
                              x="590" y="10" width="96" height="60" min="1.0" max="20.0" stepSize="0.1000000014901161"
-                             suffix=" ms">
+                             suffix=" ms" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbChorusDelayTime" x="0" y="38" width="96"
                                height="20" text="Delay Time" editable="0" fontStyle="Bold" parentComponent="knbChorusDelayTime"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbChorusTone" parentComponent="pnlModularF"
                              x="705" y="10" width="96" height="60" min="200.0" max="12000.0"
-                             stepSize="100.0" suffix=" Hz">
+                             stepSize="100.0" suffix=" Hz" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbChorusTone" x="0" y="38" width="96"
                                height="20" text="Chorus Tone" editable="0" fontStyle="Bold"
                                parentComponent="knbChorusTone" textColour="4278190080"/>
@@ -1833,48 +1847,50 @@
                 <Component type="ScriptPanel" id="pnlModularG" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_G" x="10" y="142" width="220" height="24" text="Ringmod" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularG" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_G" x="330" y="142" width="300" height="24" text="Sine" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularG" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbRingmodMode" parentComponent="pnlModularG"
-                             x="15" y="10" width="96" height="60" max="3.0" stepSize="1.0">
+                             x="15" y="10" width="96" height="60" max="3.0" stepSize="1.0" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbRingmodMode" x="0" y="38" width="96"
                                height="20" text="Ringmod Mode" editable="0" fontStyle="Bold"
                                parentComponent="knbRingmodMode" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbRingmodMix" parentComponent="pnlModularG"
                              x="130" y="10" width="96" height="60" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbRingmodMix" x="0" y="38" width="96"
                                height="20" text="Ringmod Mix" editable="0" fontStyle="Bold"
                                parentComponent="knbRingmodMix" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbRingmodFrequency" parentComponent="pnlModularG"
                              x="245" y="10" width="96" height="60" min="1.0" max="2000.0"
-                             stepSize="1.0" suffix=" Hz">
+                             stepSize="1.0" suffix=" Hz" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbRingmodFrequency" x="0" y="38"
                                width="96" height="20" text="Ringmod Freq" editable="0" fontStyle="Bold"
                                parentComponent="knbRingmodFrequency" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbRingmodDepth" parentComponent="pnlModularG"
-                             x="360" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="360" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbRingmodDepth" x="0" y="38" width="96"
                                height="20" text="Ringmod Depth" editable="0" fontStyle="Bold"
                                parentComponent="knbRingmodDepth" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbRingmodLFORate" parentComponent="pnlModularG"
                              x="475" y="10" width="96" height="60" min="0.1000000014901161"
-                             max="10.0" stepSize="0.1000000014901161" suffix=" s">
+                             max="10.0" stepSize="0.1000000014901161" suffix=" s" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbRingmodLFORate" x="0" y="38" width="96"
                                height="20" text="LFO Rate" editable="0" fontStyle="Bold" parentComponent="knbRingmodLFORate"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbRingmodLFODepth" parentComponent="pnlModularG"
-                             x="590" y="10" width="96" height="60" stepSize="0.009999999776482582">
+                             x="590" y="10" width="96" height="60" stepSize="0.009999999776482582" showValuePopup="Below" suffix=" %">
                     <Component type="ScriptLabel" id="lbl_knbRingmodLFODepth" x="0" y="38" width="96"
                                height="20" text="LFO Depth" editable="0" fontStyle="Bold" parentComponent="knbRingmodLFODepth"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbRingmodFilterFrequency" parentComponent="pnlModularG"
                              x="705" y="10" width="96" height="60" min="200.0" max="12000.0"
-                             stepSize="100.0" suffix=" Hz">
+                             stepSize="100.0" suffix=" Hz" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbRingmodFilterFrequency" x="0" y="38"
                                width="96" height="20" text="RM Filter" editable="0" fontStyle="Bold"
                                parentComponent="knbRingmodFilterFrequency" textColour="4278190080"/>
@@ -1883,6 +1899,8 @@
                 <Component type="ScriptPanel" id="pnlModularPitchShift" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_PitchShift" x="10" y="142" width="220" height="24" text="Pitch Shifter" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularPitchShift" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_PitchShift" x="330" y="142" width="300" height="24" text="Spectral HQ" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularPitchShift" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbPitchShiftPitch" parentComponent="pnlModularPitchShift"
                              x="40" y="15" width="110" height="65" min="-24.0" max="24.0"
                              stepSize="1.0" suffix=" st" showValuePopup="Below">
@@ -1892,13 +1910,13 @@
                   </Component>
                   <Component type="ScriptSlider" id="knbPitchShiftMix" parentComponent="pnlModularPitchShift"
                              x="180" y="15" width="110" height="65" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbPitchShiftMix" x="0" y="38" width="110"
                                height="20" text="Pitch Mix" editable="0" fontStyle="Bold" parentComponent="knbPitchShiftMix"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbPitchShiftAlgorithm" parentComponent="pnlModularPitchShift"
-                             x="320" y="15" width="130" height="65" max="2.0" stepSize="1.0">
+                             x="320" y="15" width="130" height="65" max="2.0" stepSize="1.0" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbPitchShiftAlgorithm" x="0" y="38"
                                width="130" height="20" text="Algorithm" editable="0" fontStyle="Bold"
                                parentComponent="knbPitchShiftAlgorithm" textColour="4278190080"/>
@@ -1910,44 +1928,46 @@
                 <Component type="ScriptPanel" id="pnlModularCompressor" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_Compressor" x="10" y="142" width="220" height="24" text="Compressor" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularCompressor" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_Compressor" x="330" y="142" width="300" height="24" text="" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularCompressor" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbCompThreshold" parentComponent="pnlModularCompressor"
                              x="20" y="15" width="110" height="65" min="-60.0" max="0.0" stepSize="0.5"
-                             suffix=" dB">
+                             suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCompThreshold" x="0" y="38" width="110"
                                height="20" text="Threshold" editable="0" fontStyle="Bold" parentComponent="knbCompThreshold"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCompRatio" parentComponent="pnlModularCompressor"
                              x="150" y="15" width="110" height="65" min="1.0" max="20.0" stepSize="0.1000000014901161"
-                             suffix=" :1">
+                             suffix=" :1" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCompRatio" x="0" y="38" width="110"
                                height="20" text="Ratio" editable="0" fontStyle="Bold" parentComponent="knbCompRatio"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCompAttack" parentComponent="pnlModularCompressor"
                              x="280" y="15" width="110" height="65" min="0.1000000014901161"
-                             max="200.0" stepSize="0.5" suffix=" ms">
+                             max="200.0" stepSize="0.5" suffix=" ms" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCompAttack" x="0" y="38" width="110"
                                height="20" text="Attack" editable="0" fontStyle="Bold" parentComponent="knbCompAttack"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCompRelease" parentComponent="pnlModularCompressor"
                              x="410" y="15" width="110" height="65" min="10.0" max="1000.0"
-                             stepSize="5.0" suffix=" ms">
+                             stepSize="5.0" suffix=" ms" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCompRelease" x="0" y="38" width="110"
                                height="20" text="Release" editable="0" fontStyle="Bold" parentComponent="knbCompRelease"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCompOutput" parentComponent="pnlModularCompressor"
                              x="540" y="15" width="110" height="65" min="-24.0" max="24.0"
-                             stepSize="0.5" suffix=" dB">
+                             stepSize="0.5" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCompOutput" x="0" y="38" width="110"
                                height="20" text="Output Gain" editable="0" fontStyle="Bold"
                                parentComponent="knbCompOutput" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbCompMix" parentComponent="pnlModularCompressor"
                              x="670" y="15" width="110" height="65" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbCompMix" x="0" y="38" width="110"
                                height="20" text="Mix" editable="0" fontStyle="Bold" parentComponent="knbCompMix"
                                textColour="4278190080"/>
@@ -1956,100 +1976,102 @@
                 <Component type="ScriptPanel" id="pnlModularMultiband" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_Multiband" x="10" y="142" width="220" height="24" text="Multiband Comp" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularMultiband" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_Multiband" x="330" y="142" width="300" height="24" text="" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularMultiband" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbMBCLowXOver" parentComponent="pnlModularMultiband"
                              x="15" y="5" width="90" height="55" min="40.0" max="1000.0" stepSize="5.0"
-                             suffix=" Hz">
+                             suffix=" Hz" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCLowXOver" x="0" y="35" width="90"
                                height="18" text="Low XOver" editable="0" fontStyle="Bold" parentComponent="knbMBCLowXOver"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCHighXOver" parentComponent="pnlModularMultiband"
                              x="115" y="5" width="90" height="55" min="1000.0" max="16000.0"
-                             stepSize="50.0" suffix=" Hz">
+                             stepSize="50.0" suffix=" Hz" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCHighXOver" x="0" y="35" width="90"
                                height="18" text="High XOver" editable="0" fontStyle="Bold" parentComponent="knbMBCHighXOver"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCAttack" parentComponent="pnlModularMultiband"
                              x="215" y="5" width="90" height="55" min="1.0" max="100.0" stepSize="1.0"
-                             suffix=" ms">
+                             suffix=" ms" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCAttack" x="0" y="35" width="90"
                                height="18" text="MBC Attack" editable="0" fontStyle="Bold" parentComponent="knbMBCAttack"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCRelease" parentComponent="pnlModularMultiband"
                              x="315" y="5" width="90" height="55" min="10.0" max="500.0" stepSize="5.0"
-                             suffix=" ms">
+                             suffix=" ms" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCRelease" x="0" y="35" width="90"
                                height="18" text="MBC Release" editable="0" fontStyle="Bold"
                                parentComponent="knbMBCRelease" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCMix" parentComponent="pnlModularMultiband"
                              x="415" y="5" width="90" height="55" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCMix" x="0" y="35" width="90"
                                height="18" text="MBC Mix" editable="0" fontStyle="Bold" parentComponent="knbMBCMix"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCLowThreshold" parentComponent="pnlModularMultiband"
                              x="15" y="70" width="85" height="55" min="-60.0" max="0.0" stepSize="0.5"
-                             suffix=" dB">
+                             suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCLowThresh" x="0" y="35" width="85"
                                height="18" text="Low Thresh" editable="0" fontStyle="Bold" parentComponent="knbMBCLowThreshold"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCLowRatio" parentComponent="pnlModularMultiband"
                              x="105" y="70" width="85" height="55" min="1.0" max="20.0" stepSize="0.1000000014901161"
-                             suffix=" :1">
+                             suffix=" :1" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCLowRatio" x="0" y="35" width="85"
                                height="18" text="Low Ratio" editable="0" fontStyle="Bold" parentComponent="knbMBCLowRatio"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCLowGain" parentComponent="pnlModularMultiband"
                              x="195" y="70" width="85" height="55" min="-18.0" max="18.0"
-                             stepSize="0.5" suffix=" dB">
+                             stepSize="0.5" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCLowGain" x="0" y="35" width="85"
                                height="18" text="Low Gain" editable="0" fontStyle="Bold" parentComponent="knbMBCLowGain"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCMidThreshold" parentComponent="pnlModularMultiband"
                              x="330" y="70" width="85" height="55" min="-60.0" max="0.0" stepSize="0.5"
-                             suffix=" dB">
+                             suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCMidThresh" x="0" y="35" width="85"
                                height="18" text="Mid Thresh" editable="0" fontStyle="Bold" parentComponent="knbMBCMidThreshold"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCMidRatio" parentComponent="pnlModularMultiband"
                              x="420" y="70" width="85" height="55" min="1.0" max="20.0" stepSize="0.1000000014901161"
-                             suffix=" :1">
+                             suffix=" :1" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCMidRatio" x="0" y="35" width="85"
                                height="18" text="Mid Ratio" editable="0" fontStyle="Bold" parentComponent="knbMBCMidRatio"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCMidGain" parentComponent="pnlModularMultiband"
                              x="510" y="70" width="85" height="55" min="-18.0" max="18.0"
-                             stepSize="0.5" suffix=" dB">
+                             stepSize="0.5" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCMidGain" x="0" y="35" width="85"
                                height="18" text="Mid Gain" editable="0" fontStyle="Bold" parentComponent="knbMBCMidGain"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCHighThreshold" parentComponent="pnlModularMultiband"
                              x="645" y="70" width="85" height="55" min="-60.0" max="0.0" stepSize="0.5"
-                             suffix=" dB">
+                             suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCHighThresh" x="0" y="35" width="85"
                                height="18" text="High Thresh" editable="0" fontStyle="Bold"
                                parentComponent="knbMBCHighThreshold" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCHighRatio" parentComponent="pnlModularMultiband"
                              x="735" y="70" width="85" height="55" min="1.0" max="20.0" stepSize="0.1000000014901161"
-                             suffix=" :1">
+                             suffix=" :1" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCHighRatio" x="0" y="35" width="85"
                                height="18" text="High Ratio" editable="0" fontStyle="Bold" parentComponent="knbMBCHighRatio"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbMBCHighGain" parentComponent="pnlModularMultiband"
                              x="825" y="70" width="85" height="55" min="-18.0" max="18.0"
-                             stepSize="0.5" suffix=" dB">
+                             stepSize="0.5" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbMBCHighGain" x="0" y="35" width="85"
                                height="18" text="High Gain" editable="0" fontStyle="Bold" parentComponent="knbMBCHighGain"
                                textColour="4278190080"/>
@@ -2058,6 +2080,8 @@
                 <Component type="ScriptPanel" id="pnlModularEQ" x="20" y="60" width="1000"
                            height="198" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_EQ" x="10" y="142" width="220" height="24" text="Parametric EQ" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularEQ" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_EQ" x="330" y="142" width="300" height="24" text="" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularEQ" textColour="4278190080"/>
                   <Component type="ScriptFloatingTile" id="fltModularEQ0" x="0" y="0" width="960"
                              height="170" parentComponent="pnlModularEQ" ContentType="DraggableFilterPanel"
                              bgColour="16777215" itemColour="1946122793" itemColour2="4278190080"
@@ -2145,30 +2169,32 @@
                 <Component type="ScriptPanel" id="pnlModularClipper" x="20" y="60" width="960"
                            height="170" itemColour="0" itemColour2="0" parentComponent="FXRackBG"
                            visible="0">
+                  <Component type="ScriptLabel" id="lblModTitle_Clipper" x="10" y="142" width="220" height="24" text="Clipper" editable="0" fontName="Shehroz" fontSize="20.0" alignment="left" parentComponent="pnlModularClipper" textColour="4278190080"/>
+                  <Component type="ScriptLabel" id="lblModMode_Clipper" x="330" y="142" width="300" height="24" text="" editable="0" fontName="Shehroz" fontSize="20.0" alignment="centred" parentComponent="pnlModularClipper" textColour="4278190080"/>
                   <Component type="ScriptSlider" id="knbClipperGain" parentComponent="pnlModularClipper"
                              x="40" y="15" width="120" height="65" max="24.0" stepSize="0.5"
-                             suffix=" dB">
+                             suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbClipperGain" x="0" y="38" width="120"
                                height="20" text="Clipper Drive" editable="0" fontStyle="Bold"
                                parentComponent="knbClipperGain" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbClipperCeiling" parentComponent="pnlModularClipper"
                              x="190" y="15" width="120" height="65" min="-12.0" max="0.0"
-                             stepSize="0.1000000014901161" suffix=" dB">
+                             stepSize="0.1000000014901161" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbClipperCeiling" x="0" y="38" width="120"
                                height="20" text="Ceiling" editable="0" fontStyle="Bold" parentComponent="knbClipperCeiling"
                                textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbClipperOutput" parentComponent="pnlModularClipper"
                              x="340" y="15" width="120" height="65" min="-24.0" max="24.0"
-                             stepSize="0.5" suffix=" dB">
+                             stepSize="0.5" suffix=" dB" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbClipperOutput" x="0" y="38" width="120"
                                height="20" text="Output Gain" editable="0" fontStyle="Bold"
                                parentComponent="knbClipperOutput" textColour="4278190080"/>
                   </Component>
                   <Component type="ScriptSlider" id="knbClipperMix" parentComponent="pnlModularClipper"
                              x="490" y="15" width="120" height="65" stepSize="0.009999999776482582"
-                             suffix=" %">
+                             suffix=" %" showValuePopup="Below">
                     <Component type="ScriptLabel" id="lbl_knbClipperMix" x="0" y="38" width="120"
                                height="20" text="Clipper Mix" editable="0" fontStyle="Bold"
                                parentComponent="knbClipperMix" textColour="4278190080"/>
@@ -2276,21 +2302,21 @@
                            parentComponent="FXRackBG" textColour="4278190080"/>
                 <Component type="ScriptSlider" id="knbGateThreshold" x="140" y="474" width="96"
                            height="60" min="-100.0" max="0.0" stepSize="1.0" suffix=" dB"
-                           parentComponent="FXRackBG" visible="0" enabled="0">
+                           parentComponent="FXRackBG" visible="0" enabled="0" showValuePopup="Below">
                   <Component type="ScriptLabel" id="lbl_knbGateThreshold" x="0" y="38" width="96"
                              height="20" text="Gate Thresh" editable="0" fontStyle="Bold"
                              parentComponent="knbGateThreshold" textColour="4278190080"/>
                 </Component>
                 <Component type="ScriptSlider" id="knbGateAttack" x="260" y="474" width="96"
                            height="60" min="1.0" max="100.0" stepSize="1.0" suffix=" ms"
-                           parentComponent="FXRackBG" visible="0" enabled="0">
+                           parentComponent="FXRackBG" visible="0" enabled="0" showValuePopup="Below">
                   <Component type="ScriptLabel" id="lbl_knbGateAttack" x="0" y="38" width="96"
                              height="20" text="Gate Attack" editable="0" fontStyle="Bold"
                              parentComponent="knbGateAttack" textColour="4278190080"/>
                 </Component>
                 <Component type="ScriptSlider" id="knbGateRelease" x="380" y="474" width="96"
                            height="60" min="1.0" max="200.0" stepSize="1.0" suffix=" ms"
-                           parentComponent="FXRackBG" visible="0" enabled="0">
+                           parentComponent="FXRackBG" visible="0" enabled="0" showValuePopup="Below">
                   <Component type="ScriptLabel" id="lbl_knbGateRelease" x="0" y="38" width="96"
                              height="20" text="Gate Release" editable="0" fontStyle="Bold"
                              parentComponent="knbGateRelease" textColour="4278190080"/>
@@ -2299,7 +2325,7 @@
                            height="20" text="BP" parentComponent="FXRackBG" tooltip="Enable/Bypass Transpose and PDC"/>
                 <Component type="ScriptSlider" id="knbTranspose" x="500" y="474" width="96"
                            height="60" min="-24.0" max="24.0" stepSize="1.0" suffix=" st"
-                           parentComponent="FXRackBG">
+                           parentComponent="FXRackBG" showValuePopup="Below">
                   <Component type="ScriptLabel" id="lbl_knbTranspose" x="0" y="38" width="96"
                              height="20" text="Transpose" editable="0" fontStyle="Bold" parentComponent="knbTranspose"
                              textColour="4278190080"/>
@@ -2307,25 +2333,25 @@
                 <Component type="ScriptButton" id="btnOctave" x="594" y="494" width="24"
                            height="20" text="BP" parentComponent="FXRackBG" tooltip="Enable/Bypass Octave and PDC"/>
                 <Component type="ScriptSlider" id="knbOctave" x="620" y="474" width="96"
-                           height="60" stepSize="0.009999999776482582" suffix=" %" parentComponent="FXRackBG">
+                           height="60" stepSize="0.009999999776482582" suffix=" %" parentComponent="FXRackBG" showValuePopup="Below">
                   <Component type="ScriptLabel" id="lbl_knbOctave" x="0" y="38" width="96"
                              height="20" text="Octave" editable="0" fontStyle="Bold" parentComponent="knbOctave"
                              textColour="4278190080"/>
                 </Component>
                 <Component type="ScriptSlider" id="knbChugStrength" x="740" y="474" width="96"
-                           height="60" max="2.0" stepSize="0.1000000014901161" parentComponent="FXRackBG">
+                           height="60" max="2.0" stepSize="0.1000000014901161" parentComponent="FXRackBG" showValuePopup="Below">
                   <Component type="ScriptLabel" id="lbl_knbChugStrength" x="0" y="38" width="96"
                              height="20" text="Chug" editable="0" fontStyle="Bold" parentComponent="knbChugStrength"
                              textColour="4278190080"/>
                 </Component>
                 <Component type="ScriptSlider" id="knbPickStrength" x="860" y="474" width="96"
-                           height="60" max="2.0" stepSize="0.1000000014901161" parentComponent="FXRackBG">
+                           height="60" max="2.0" stepSize="0.1000000014901161" parentComponent="FXRackBG" showValuePopup="Below">
                   <Component type="ScriptLabel" id="lbl_knbPickStrength" x="0" y="38" width="96"
                              height="20" text="Pick" editable="0" fontStyle="Bold" parentComponent="knbPickStrength"
                              textColour="4278190080"/>
                 </Component>
                 <Component type="ScriptSlider" id="GuitarMorphKnob" x="300" y="470" parentComponent="FXRackBG"
-                           height="59"/>
+                           height="59" showValuePopup="Below" suffix=" %"/>
                 <Component type="ScriptComboBox" id="cmbIr" x="310" y="450" width="131"
                            height="21" parentComponent="FXRackBG" text="Load Impulse" max="2"
                            items="Darken1&#10;Darken2"/>

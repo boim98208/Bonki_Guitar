@@ -872,6 +872,7 @@ namespace AltarFX
         }
         showModulePanel(curMod);
         syncControlsToSlot(activeSlot, curMod);
+        updateModularModeLabels(activeSlot);
 
         // If this slot is Amp in NAM mode, ensure its model is active in DSP
         if (curMod == 2 && slotStates[activeSlot].amp.Mode == 2.0 && slotStates[activeSlot].amp.namPath != "")
@@ -1112,7 +1113,7 @@ namespace AltarFX
     // ==========================================
 
     // Overdrive
-    inline function onOverdriveMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].overdrive.Mode = v; setFXParam(fxSlots[activeSlot], "ODMode", v); }
+    inline function onOverdriveMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].overdrive.Mode = v; setFXParam(fxSlots[activeSlot], "ODMode", v);  updateModularModeLabels(activeSlot); }
     inline function onOverdriveDrive(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].overdrive.Drive = v; setFXParam(fxSlots[activeSlot], "ODDrive", v); }
     inline function onOverdriveTone(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].overdrive.Tone = v; setFXParam(fxSlots[activeSlot], "ODTone", v); }
     inline function onOverdriveFoldAmount(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].overdrive.FoldAmount = v; setFXParam(fxSlots[activeSlot], "ODFoldAmount", v); }
@@ -1204,7 +1205,7 @@ namespace AltarFX
     knbCabBDelay.setControlCallback(onCabBDelay);
 
     // Reverb
-    inline function onReverbMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].reverb.ReverbMode = v; setFXParam(fxSlots[activeSlot], "ReverbMode", v); }
+    inline function onReverbMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].reverb.ReverbMode = v; setFXParam(fxSlots[activeSlot], "ReverbMode", v);  updateModularModeLabels(activeSlot); }
     inline function onReverbMix(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].reverb.Mix = v; setFXParam(fxSlots[activeSlot], "ReverbMix", v); }
     inline function onReverbPreDelay(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].reverb.PreDelay = v; setFXParam(fxSlots[activeSlot], "ReverbPreDelay", v); }
     inline function onReverbRoomSize(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].reverb.RoomSize = v; setFXParam(fxSlots[activeSlot], "ReverbRoomSize", v); }
@@ -1221,7 +1222,7 @@ namespace AltarFX
     knbReverbChorusDepth.setControlCallback(onReverbChorusDepth);
 
     // Delay
-    inline function onDelayMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].delay.DelayMode = v; setFXParam(fxSlots[activeSlot], "DelayMode", v); }
+    inline function onDelayMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].delay.DelayMode = v; setFXParam(fxSlots[activeSlot], "DelayMode", v);  updateModularModeLabels(activeSlot); }
     inline function onDelayMix(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].delay.Mix = v; setFXParam(fxSlots[activeSlot], "DelayMix", v); }
     inline function onDelayDelayTime(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].delay.DelayTime = v; setFXParam(fxSlots[activeSlot], "DelayTime", v); }
     inline function onDelayFeedback(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].delay.Feedback = v; setFXParam(fxSlots[activeSlot], "DelayFeedback", v); }
@@ -1255,7 +1256,7 @@ namespace AltarFX
     knbChorusTone.setControlCallback(onChorusTone);
 
     // Ringmod
-    inline function onRingmodMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].ringmod.RingmodMode = v; setFXParam(fxSlots[activeSlot], "RingmodMode", v); }
+    inline function onRingmodMode(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].ringmod.RingmodMode = v; setFXParam(fxSlots[activeSlot], "RingmodMode", v);  updateModularModeLabels(activeSlot); }
     inline function onRingmodMix(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].ringmod.RingmodMix = v; setFXParam(fxSlots[activeSlot], "RingmodMix", v); }
     inline function onRingmodFrequency(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].ringmod.RingmodFrequency = v; setFXParam(fxSlots[activeSlot], "RingmodFrequency", v); }
     inline function onRingmodDepth(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].ringmod.RingmodDepth = v; setFXParam(fxSlots[activeSlot], "RingmodDepth", v); }
@@ -1274,7 +1275,7 @@ namespace AltarFX
     // Pitch Shifter
     inline function onPitchShiftPitch(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].pitchshifter.Pitch = v; setFXParam(fxSlots[activeSlot], "PitchShiftPitch", v); updateDelayCompensation(); }
     inline function onPitchShiftMix(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].pitchshifter.Mix = v; setFXParam(fxSlots[activeSlot], "PitchShiftMix", v); updateDelayCompensation(); }
-    inline function onPitchShiftAlgorithm(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].pitchshifter.Algorithm = v; setFXParam(fxSlots[activeSlot], "PitchShiftAlgorithm", v); updateDelayCompensation(); }
+    inline function onPitchShiftAlgorithm(c, v) { if (isUpdatingUI) return; slotStates[activeSlot].pitchshifter.Algorithm = v; setFXParam(fxSlots[activeSlot], "PitchShiftAlgorithm", v); updateDelayCompensation();  updateModularModeLabels(activeSlot); }
 
     if (knbPitchShiftPitch != 0) knbPitchShiftPitch.setControlCallback(onPitchShiftPitch);
     if (knbPitchShiftMix != 0) knbPitchShiftMix.setControlCallback(onPitchShiftMix);
@@ -1643,6 +1644,119 @@ namespace AltarFX
         fxOctave.setBypassed(true);
 
     updateDelayCompensation();
+
+    // ==========================================
+    // 15. MODULAR PANEL TITLE & MODE LABELS
+    // ==========================================
+    const var lblModTitles = [
+        Content.getComponent("lblModTitle_Empty"),
+        Content.getComponent("lblModTitle_A"),
+        Content.getComponent("lblModTitle_B"),
+        Content.getComponent("lblModTitle_C"),
+        Content.getComponent("lblModTitle_D"),
+        Content.getComponent("lblModTitle_E"),
+        Content.getComponent("lblModTitle_F"),
+        Content.getComponent("lblModTitle_G"),
+        Content.getComponent("lblModTitle_PitchShift"),
+        Content.getComponent("lblModTitle_Compressor"),
+        Content.getComponent("lblModTitle_Multiband"),
+        Content.getComponent("lblModTitle_EQ"),
+        Content.getComponent("lblModTitle_Clipper")
+    ];
+
+    const var lblModModes = [
+        Content.getComponent("lblModMode_Empty"),
+        Content.getComponent("lblModMode_A"),
+        Content.getComponent("lblModMode_B"),
+        Content.getComponent("lblModMode_C"),
+        Content.getComponent("lblModMode_D"),
+        Content.getComponent("lblModMode_E"),
+        Content.getComponent("lblModMode_F"),
+        Content.getComponent("lblModMode_G"),
+        Content.getComponent("lblModMode_PitchShift"),
+        Content.getComponent("lblModMode_Compressor"),
+        Content.getComponent("lblModMode_Multiband"),
+        Content.getComponent("lblModMode_EQ"),
+        Content.getComponent("lblModMode_Clipper")
+    ];
+
+    const var overdriveModeNames = ["Screamer", "Fuzz", "Rat", "Wavefolder", "Bitcrusher", "Glitch"];
+    const var ampModeNames = ["Clean", "Dirty", "NAM"];
+    const var reverbModeNames = ["Room", "Hall / Chamber", "Spring", "Ambient", "Shimmer"];
+    const var delayModeNames = ["Digital", "Tape", "Ping-Pong"];
+    const var ringmodModeNames = ["Sine", "Square", "Saw", "Envelope"];
+    const var pitchShiftModeNames = ["Spectral HQ", "Spectral Fast", "Granular"];
+
+    inline function syncModularLabelStyles()
+    {
+        local masterTitle = lblModTitles[1]; // lblModTitle_A
+        local masterMode = lblModModes[1];   // lblModMode_A
+        local props = ["x", "y", "width", "height", "fontName", "fontSize", "textColour", "alignment"];
+        local i = 0;
+
+        if (masterTitle != 0)
+        {
+            for (i = 0; i < lblModTitles.length; i++)
+            {
+                if (lblModTitles[i] != 0 && lblModTitles[i] != masterTitle)
+                {
+                    for (p in props)
+                        lblModTitles[i].set(p, masterTitle.get(p));
+                }
+            }
+        }
+
+        if (masterMode != 0)
+        {
+            for (i = 0; i < lblModModes.length; i++)
+            {
+                if (lblModModes[i] != 0 && lblModModes[i] != masterMode)
+                {
+                    for (p in props)
+                        lblModModes[i].set(p, masterMode.get(p));
+                }
+            }
+        }
+    }
+
+    inline function updateModularModeLabels(slotIdx)
+    {
+        local st = slotStates[slotIdx];
+        local idx = 0;
+
+        if (lblModModes[1] != 0)
+        {
+            idx = Math.round(st.overdrive.Mode);
+            lblModModes[1].set("text", (idx >= 0 && idx < overdriveModeNames.length) ? overdriveModeNames[idx] : "");
+        }
+        if (lblModModes[2] != 0)
+        {
+            idx = Math.round(st.amp.Mode);
+            lblModModes[2].set("text", (idx >= 0 && idx < ampModeNames.length) ? ampModeNames[idx] : "");
+        }
+        if (lblModModes[4] != 0)
+        {
+            idx = Math.round(st.reverb.ReverbMode);
+            lblModModes[4].set("text", (idx >= 0 && idx < reverbModeNames.length) ? reverbModeNames[idx] : "");
+        }
+        if (lblModModes[5] != 0)
+        {
+            idx = Math.round(st.delay.DelayMode);
+            lblModModes[5].set("text", (idx >= 0 && idx < delayModeNames.length) ? delayModeNames[idx] : "");
+        }
+        if (lblModModes[7] != 0)
+        {
+            idx = Math.round(st.ringmod.RingmodMode);
+            lblModModes[7].set("text", (idx >= 0 && idx < ringmodModeNames.length) ? ringmodModeNames[idx] : "");
+        }
+        if (lblModModes[8] != 0)
+        {
+            idx = Math.round(st.pitchshifter.Algorithm);
+            lblModModes[8].set("text", (idx >= 0 && idx < pitchShiftModeNames.length) ? pitchShiftModeNames[idx] : "");
+        }
+    }
+
+    syncModularLabelStyles();
 
     // Select Slot 0 by default (shows Empty slot panel)
     selectSlot(0);
