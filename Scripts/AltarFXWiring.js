@@ -292,7 +292,7 @@ namespace AltarFX
             return;
 
         local modelStr = f.loadAsString();
-        namCable.setValue(modelStr);
+        namCable.sendData(modelStr);
 
         slotStates[slotIdx].amp.namPath = filePath;
         slotStates[slotIdx].amp.namName = displayName;

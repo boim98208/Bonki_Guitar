@@ -216,6 +216,23 @@ include("PresetManager.js");
  const var RightGuitarGain = Synth.getEffect("RightGuitarGain");
  
  const var RightContainerMute = Synth.getMidiProcessor("RightContainerMute");
+
+ // Enforce fixStuckNotes = 1 on all 19 MidiMuter processors
+ const var allMuterIds = [
+     "LeftSusContainerMute", "LeftMuteContainerMute", "LeftTremoloContainerMute",
+     "LeftTsTremoloContainerMute", "LeftNonTsTremoloContainerMute", "LeftHarmonicContainerMute",
+     "LeftPowerChordSusContainerMute", "LeftPowerChordMuteContainerMute", "LeftLegatoContainerMute",
+     "RightContainerMute",
+     "RightSusContainerMute", "RightMuteContainerMute", "RightTremoloContainerMute",
+     "RightTsTremoloContainerMute", "RightNonTsTremoloContainerMute", "RightHarmonicContainerMute",
+     "RightPowerChordSusContainerMute", "RightPowerChordMuteContainerMute", "RightLegatoContainerMute"
+ ];
+ for (var mIdx = 0; mIdx < allMuterIds.length; mIdx++)
+ {
+     var muterMp = Synth.getMidiProcessor(allMuterIds[mIdx]);
+     if (muterMp != 0)
+         muterMp.setAttribute(muterMp.fixStuckNotes, 1.0);
+ }
  
  
  inline function onDoubleTrackingBtnControl(component, value)
