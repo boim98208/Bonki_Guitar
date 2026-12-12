@@ -77,7 +77,10 @@ namespace AltarFX
         "Compressor",
         "Multiband",
         "EQ",
-        "Clipper"
+        "Clipper",
+        "Flanger",
+        "Phaser",
+        "Wah"
     ];
 
     const var overdriveModeNames = ["Screamer", "Fuzz", "Rat", "Wavefolder", "Bitcrusher", "Glitch"];
@@ -86,6 +89,9 @@ namespace AltarFX
     const var delayModeNames = ["Digital", "Tape", "Ping-Pong"];
     const var ringmodModeNames = ["Sine", "Square", "Saw", "Envelope"];
     const var pitchShiftModeNames = ["Spectral HQ", "Spectral Fast", "Granular"];
+    const var flangerModeNames = ["Classic", "Thru-Zero", "Jet"];
+    const var phaserModeNames = ["4-Stage", "8-Stage", "12-Stage Dirt"];
+    const var wahModeNames = ["Pedal", "Auto-Env", "LFO"];
 
     const var delayNoteNames = [
         "1/32T", "1/32", "1/16T", "1/32D",
@@ -225,6 +231,30 @@ namespace AltarFX
                 Ceiling: 0.0,
                 OutputGain: 0.0,
                 Mix: 1.0
+            },
+            flanger: {
+                Mode: 0.0,
+                Rate: 0.4,
+                Depth: 0.6,
+                Manual: 2.0,
+                Feedback: 0.5,
+                Mix: 0.5
+            },
+            phaser: {
+                Mode: 1.0,
+                Rate: 0.5,
+                Depth: 0.75,
+                Center: 750.0,
+                Feedback: 0.55,
+                Mix: 0.5
+            },
+            wah: {
+                Mode: 0.0,
+                Pedal: 0.5,
+                Q: 1.0,
+                Range: 1.0,
+                Rate: 2.0,
+                Mix: 1.0
             }
         };
     }
@@ -250,7 +280,7 @@ namespace AltarFX
         lblSlotEmpties[s] = Content.getComponent("lblSlot" + s + "_Empty");
 
         slotModPanels[s] = [0];
-        for (var m = 1; m <= 12; m++)
+        for (var m = 1; m <= 15; m++)
             slotModPanels[s][m] = Content.getComponent("pnlSlot" + s + "_Mod" + m);
     }
 
@@ -494,6 +524,36 @@ namespace AltarFX
             setFXParam(fx, "ClipperOutputGain", clp.OutputGain);
             setFXParam(fx, "ClipperMix", clp.Mix);
         }
+        else if (modIdx == 13)
+        {
+            local fl = slotStates[slotIdx].flanger;
+            setFXParam(fx, "FlangerMode", fl.Mode);
+            setFXParam(fx, "FlangerRate", fl.Rate);
+            setFXParam(fx, "FlangerDepth", fl.Depth);
+            setFXParam(fx, "FlangerManual", fl.Manual);
+            setFXParam(fx, "FlangerFeedback", fl.Feedback);
+            setFXParam(fx, "FlangerMix", fl.Mix);
+        }
+        else if (modIdx == 14)
+        {
+            local ph = slotStates[slotIdx].phaser;
+            setFXParam(fx, "PhaserMode", ph.Mode);
+            setFXParam(fx, "PhaserRate", ph.Rate);
+            setFXParam(fx, "PhaserDepth", ph.Depth);
+            setFXParam(fx, "PhaserCenter", ph.Center);
+            setFXParam(fx, "PhaserFeedback", ph.Feedback);
+            setFXParam(fx, "PhaserMix", ph.Mix);
+        }
+        else if (modIdx == 15)
+        {
+            local w = slotStates[slotIdx].wah;
+            setFXParam(fx, "WahMode", w.Mode);
+            setFXParam(fx, "WahPedal", w.Pedal);
+            setFXParam(fx, "WahQ", w.Q);
+            setFXParam(fx, "WahRange", w.Range);
+            setFXParam(fx, "WahRate", w.Rate);
+            setFXParam(fx, "WahMix", w.Mix);
+        }
     }
 
     // ==========================================
@@ -558,6 +618,33 @@ namespace AltarFX
         local psLbl = Content.getComponent("s" + slotIdx + "_PitchShift_ModeText");
         if (psLbl != 0)
             psLbl.set("text", "Mode: " + ((psMode >= 0 && psMode < pitchShiftModeNames.length) ? pitchShiftModeNames[psMode] : ""));
+
+        // Flanger, Phaser, Wah mode labels & Wah Rate visibility
+        if (isDefined(st.flanger))
+        {
+            local flMode = Math.round(st.flanger.Mode);
+            local flLbl = Content.getComponent("s" + slotIdx + "_Flanger_ModeText");
+            if (flLbl != 0)
+                flLbl.set("text", "Mode: " + ((flMode >= 0 && flMode < flangerModeNames.length) ? flangerModeNames[flMode] : ""));
+        }
+
+        if (isDefined(st.phaser))
+        {
+            local phMode = Math.round(st.phaser.Mode);
+            local phLbl = Content.getComponent("s" + slotIdx + "_Phaser_ModeText");
+            if (phLbl != 0)
+                phLbl.set("text", "Mode: " + ((phMode >= 0 && phMode < phaserModeNames.length) ? phaserModeNames[phMode] : ""));
+        }
+
+        if (isDefined(st.wah))
+        {
+            local wMode = Math.round(st.wah.Mode);
+            local wLbl = Content.getComponent("s" + slotIdx + "_Wah_ModeText");
+            if (wLbl != 0)
+                wLbl.set("text", "Mode: " + ((wMode >= 0 && wMode < wahModeNames.length) ? wahModeNames[wMode] : ""));
+            setCompVis(Content.getComponent("s" + slotIdx + "_Wah_Rate"), wMode > 0);
+            setCompVis(Content.getComponent("lbl_s" + slotIdx + "_Wah_Rate"), wMode > 0);
+        }
 
         // Delay Tempo Sync visibility
         local isSync = (isDefined(st.delay.DelayTempoSync) && st.delay.DelayTempoSync > 0.5);
@@ -669,7 +756,7 @@ namespace AltarFX
             lblSlotEmpties[slotIdx].set("visible", modIdx == 0);
 
         local m = 1;
-        for (m = 1; m <= 12; m++)
+        for (m = 1; m <= 15; m++)
         {
             if (slotModPanels[slotIdx][m] != 0)
                 slotModPanels[slotIdx][m].set("visible", m == modIdx);
@@ -702,7 +789,7 @@ namespace AltarFX
 
     const var paramSpecs = [
         // Overdrive (1)
-        { prefix: "Overdrive_Mode", modKey: "overdrive", key: "Mode", dsp: "ODMode", isCombo: false, special: "odMode" },
+        { prefix: "Overdrive_Mode", modKey: "overdrive", key: "Mode", dsp: "ODMode", isCombo: true, special: "odMode" },
         { prefix: "Overdrive_Drive", modKey: "overdrive", key: "Drive", dsp: "ODDrive", isCombo: false, special: "" },
         { prefix: "Overdrive_Tone", modKey: "overdrive", key: "Tone", dsp: "ODTone", isCombo: false, special: "" },
         { prefix: "Overdrive_FoldAmount", modKey: "overdrive", key: "FoldAmount", dsp: "ODFoldAmount", isCombo: false, special: "" },
@@ -713,7 +800,7 @@ namespace AltarFX
         { prefix: "Overdrive_OutputGain", modKey: "overdrive", key: "OutputGain", dsp: "ODOutputGain", isCombo: false, special: "" },
 
         // Amp (2)
-        { prefix: "Amp_Mode", modKey: "amp", key: "Mode", dsp: "AmpMode", isCombo: false, special: "ampMode" },
+        { prefix: "Amp_Mode", modKey: "amp", key: "Mode", dsp: "AmpMode", isCombo: true, special: "ampMode" },
         { prefix: "Amp_InputGain", modKey: "amp", key: "InputGain", dsp: "AmpInputGain", isCombo: false, special: "" },
         { prefix: "Amp_Low", modKey: "amp", key: "Low", dsp: "AmpLow", isCombo: false, special: "" },
         { prefix: "Amp_Mid", modKey: "amp", key: "Mid", dsp: "AmpMid", isCombo: false, special: "" },
@@ -739,7 +826,7 @@ namespace AltarFX
         { prefix: "Cab_CabBDelay", modKey: "cab", key: "CabBDelay", dsp: "CabBDelay", isCombo: false, special: "" },
 
         // Reverb (4)
-        { prefix: "Reverb_ReverbMode", modKey: "reverb", key: "ReverbMode", dsp: "ReverbMode", isCombo: false, special: "reverbMode" },
+        { prefix: "Reverb_ReverbMode", modKey: "reverb", key: "ReverbMode", dsp: "ReverbMode", isCombo: true, special: "reverbMode" },
         { prefix: "Reverb_Mix", modKey: "reverb", key: "Mix", dsp: "ReverbMix", isCombo: false, special: "" },
         { prefix: "Reverb_PreDelay", modKey: "reverb", key: "PreDelay", dsp: "ReverbPreDelay", isCombo: false, special: "" },
         { prefix: "Reverb_RoomSize", modKey: "reverb", key: "RoomSize", dsp: "ReverbRoomSize", isCombo: false, special: "" },
@@ -748,7 +835,7 @@ namespace AltarFX
         { prefix: "Reverb_ChorusDepth", modKey: "reverb", key: "ChorusDepth", dsp: "ReverbChorusDepth", isCombo: false, special: "" },
 
         // Delay (5)
-        { prefix: "Delay_DelayMode", modKey: "delay", key: "DelayMode", dsp: "DelayMode", isCombo: false, special: "delayMode" },
+        { prefix: "Delay_DelayMode", modKey: "delay", key: "DelayMode", dsp: "DelayMode", isCombo: true, special: "delayMode" },
         { prefix: "Delay_Mix", modKey: "delay", key: "Mix", dsp: "DelayMix", isCombo: false, special: "" },
         { prefix: "Delay_DelayTime", modKey: "delay", key: "DelayTime", dsp: "DelayTime", isCombo: false, special: "" },
         { prefix: "Delay_Feedback", modKey: "delay", key: "Feedback", dsp: "DelayFeedback", isCombo: false, special: "" },
@@ -766,7 +853,7 @@ namespace AltarFX
         { prefix: "Chorus_ChorusTone", modKey: "chorus", key: "ChorusTone", dsp: "ChorusTone", isCombo: false, special: "" },
 
         // Ringmod (7)
-        { prefix: "Ringmod_RingmodMode", modKey: "ringmod", key: "RingmodMode", dsp: "RingmodMode", isCombo: false, special: "ringmodMode" },
+        { prefix: "Ringmod_RingmodMode", modKey: "ringmod", key: "RingmodMode", dsp: "RingmodMode", isCombo: true, special: "ringmodMode" },
         { prefix: "Ringmod_RingmodMix", modKey: "ringmod", key: "RingmodMix", dsp: "RingmodMix", isCombo: false, special: "" },
         { prefix: "Ringmod_RingmodFrequency", modKey: "ringmod", key: "RingmodFrequency", dsp: "RingmodFrequency", isCombo: false, special: "" },
         { prefix: "Ringmod_RingmodDepth", modKey: "ringmod", key: "RingmodDepth", dsp: "RingmodDepth", isCombo: false, special: "" },
@@ -777,7 +864,7 @@ namespace AltarFX
         // Pitch Shift (8)
         { prefix: "PitchShift_Pitch", modKey: "pitchshifter", key: "Pitch", dsp: "PitchShiftPitch", isCombo: false, special: "pitchShift" },
         { prefix: "PitchShift_Mix", modKey: "pitchshifter", key: "Mix", dsp: "PitchShiftMix", isCombo: false, special: "pitchShift" },
-        { prefix: "PitchShift_Algorithm", modKey: "pitchshifter", key: "Algorithm", dsp: "PitchShiftAlgorithm", isCombo: false, special: "pitchShift" },
+        { prefix: "PitchShift_Algorithm", modKey: "pitchshifter", key: "Algorithm", dsp: "PitchShiftAlgorithm", isCombo: true, special: "pitchShift" },
 
         // Compressor (9)
         { prefix: "Comp_Threshold", modKey: "compressor", key: "Threshold", dsp: "CompThreshold", isCombo: false, special: "" },
@@ -807,7 +894,31 @@ namespace AltarFX
         { prefix: "Clipper_Gain", modKey: "clipper", key: "Gain", dsp: "ClipperGain", isCombo: false, special: "" },
         { prefix: "Clipper_Ceiling", modKey: "clipper", key: "Ceiling", dsp: "ClipperCeiling", isCombo: false, special: "" },
         { prefix: "Clipper_OutputGain", modKey: "clipper", key: "OutputGain", dsp: "ClipperOutputGain", isCombo: false, special: "" },
-        { prefix: "Clipper_Mix", modKey: "clipper", key: "Mix", dsp: "ClipperMix", isCombo: false, special: "" }
+        { prefix: "Clipper_Mix", modKey: "clipper", key: "Mix", dsp: "ClipperMix", isCombo: false, special: "" },
+
+        // Flanger (13)
+        { prefix: "Flanger_Mode", modKey: "flanger", key: "Mode", dsp: "FlangerMode", isCombo: true, special: "flangerMode" },
+        { prefix: "Flanger_Rate", modKey: "flanger", key: "Rate", dsp: "FlangerRate", isCombo: false, special: "" },
+        { prefix: "Flanger_Depth", modKey: "flanger", key: "Depth", dsp: "FlangerDepth", isCombo: false, special: "" },
+        { prefix: "Flanger_Manual", modKey: "flanger", key: "Manual", dsp: "FlangerManual", isCombo: false, special: "" },
+        { prefix: "Flanger_Feedback", modKey: "flanger", key: "Feedback", dsp: "FlangerFeedback", isCombo: false, special: "" },
+        { prefix: "Flanger_Mix", modKey: "flanger", key: "Mix", dsp: "FlangerMix", isCombo: false, special: "" },
+
+        // Phaser (14)
+        { prefix: "Phaser_Mode", modKey: "phaser", key: "Mode", dsp: "PhaserMode", isCombo: true, special: "phaserMode" },
+        { prefix: "Phaser_Rate", modKey: "phaser", key: "Rate", dsp: "PhaserRate", isCombo: false, special: "" },
+        { prefix: "Phaser_Depth", modKey: "phaser", key: "Depth", dsp: "PhaserDepth", isCombo: false, special: "" },
+        { prefix: "Phaser_Center", modKey: "phaser", key: "Center", dsp: "PhaserCenter", isCombo: false, special: "" },
+        { prefix: "Phaser_Feedback", modKey: "phaser", key: "Feedback", dsp: "PhaserFeedback", isCombo: false, special: "" },
+        { prefix: "Phaser_Mix", modKey: "phaser", key: "Mix", dsp: "PhaserMix", isCombo: false, special: "" },
+
+        // Wah (15)
+        { prefix: "Wah_Mode", modKey: "wah", key: "Mode", dsp: "WahMode", isCombo: true, special: "wahMode" },
+        { prefix: "Wah_Pedal", modKey: "wah", key: "Pedal", dsp: "WahPedal", isCombo: false, special: "" },
+        { prefix: "Wah_Q", modKey: "wah", key: "Q", dsp: "WahQ", isCombo: false, special: "" },
+        { prefix: "Wah_Range", modKey: "wah", key: "Range", dsp: "WahRange", isCombo: false, special: "" },
+        { prefix: "Wah_Rate", modKey: "wah", key: "Rate", dsp: "WahRate", isCombo: false, special: "" },
+        { prefix: "Wah_Mix", modKey: "wah", key: "Mix", dsp: "WahMix", isCombo: false, special: "" }
     ];
 
     inline function syncSlotUI(slotIdx)
@@ -975,12 +1086,12 @@ namespace AltarFX
 
         local s = meta.slot;
         local sel = Math.round(value);
-        if (sel == 14) // Move Left
+        if (sel == 17) // Move Left
         {
             moveSlot(s, -1);
             return;
         }
-        if (sel == 15) // Move Right
+        if (sel == 18) // Move Right
         {
             moveSlot(s, 1);
             return;
@@ -1037,7 +1148,7 @@ namespace AltarFX
             }
             updateSlotModeVisibilityAndLabels(s);
         }
-        else if (meta.special == "odMode" || meta.special == "reverbMode" || meta.special == "delayMode" || meta.special == "ringmodMode")
+        else if (meta.special == "odMode" || meta.special == "reverbMode" || meta.special == "delayMode" || meta.special == "ringmodMode" || meta.special == "flangerMode" || meta.special == "phaserMode" || meta.special == "wahMode")
         {
             updateSlotModeVisibilityAndLabels(s);
         }

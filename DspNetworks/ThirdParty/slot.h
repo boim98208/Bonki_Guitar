@@ -25,6 +25,9 @@
 #include "compressor.h"
 #include "multiband.h"
 #include "clipper.h"
+#include "flanger.h"
+#include "phaser.h"
+#include "wah.h"
 
 namespace project
 {
@@ -81,6 +84,9 @@ template <int NV> struct slot: public data::base
         compNode.prepare(specs);
         mbcNode.prepare(specs);
         clipperNode.prepare(specs);
+        flangerNode.prepare(specs);
+        phaserNode.prepare(specs);
+        wahNode.prepare(specs);
     }
 
     void reset()
@@ -96,6 +102,9 @@ template <int NV> struct slot: public data::base
         compNode.reset();
         mbcNode.reset();
         clipperNode.reset();
+        flangerNode.reset();
+        phaserNode.reset();
+        wahNode.reset();
     }
 
     template <typename ProcessDataType>
@@ -115,6 +124,9 @@ template <int NV> struct slot: public data::base
         case 10: mbcNode.process(data); break;
         case 11: break; // EQ processed by slotEQ CurveEq
         case 12: clipperNode.process(data); break;
+        case 13: flangerNode.process(data); break;
+        case 14: phaserNode.process(data); break;
+        case 15: wahNode.process(data); break;
         default: break; // 0 = Empty, pass-through (0 CPU)
         }
     }
@@ -235,13 +247,37 @@ template <int NV> struct slot: public data::base
         case 87: clipperNode.template setParameter<1>(v); break; // Ceiling
         case 88: clipperNode.template setParameter<2>(v); break; // OutputGain
         case 89: clipperNode.template setParameter<3>(v); break; // Mix
+
+        // Flanger (90..95)
+        case 90: flangerNode.template setParameter<0>(v); break; // Mode
+        case 91: flangerNode.template setParameter<1>(v); break; // Rate
+        case 92: flangerNode.template setParameter<2>(v); break; // Depth
+        case 93: flangerNode.template setParameter<3>(v); break; // Manual
+        case 94: flangerNode.template setParameter<4>(v); break; // Feedback
+        case 95: flangerNode.template setParameter<5>(v); break; // Mix
+
+        // Phaser (96..101)
+        case 96: phaserNode.template setParameter<0>(v); break;  // Mode
+        case 97: phaserNode.template setParameter<1>(v); break;  // Rate
+        case 98: phaserNode.template setParameter<2>(v); break;  // Depth
+        case 99: phaserNode.template setParameter<3>(v); break;  // Center
+        case 100: phaserNode.template setParameter<4>(v); break; // Feedback
+        case 101: phaserNode.template setParameter<5>(v); break; // Mix
+
+        // Wah (102..107)
+        case 102: wahNode.template setParameter<0>(v); break;    // Mode
+        case 103: wahNode.template setParameter<1>(v); break;    // Pedal
+        case 104: wahNode.template setParameter<2>(v); break;    // Q
+        case 105: wahNode.template setParameter<3>(v); break;    // Range
+        case 106: wahNode.template setParameter<4>(v); break;    // Rate
+        case 107: wahNode.template setParameter<5>(v); break;    // Mix
         }
     }
 
     void createParameters(ParameterDataList& data)
     {
         {
-            parameter::data p("Module", { 0.0, 12.0 });
+            parameter::data p("Module", { 0.0, 15.0 });
             registerCallback<0>(p);
             p.setDefaultValue(0.0);
             data.add(std::move(p));
@@ -802,10 +838,34 @@ template <int NV> struct slot: public data::base
             p.setDefaultValue(1.0);
             data.add(std::move(p));
         }
+
+        // Flanger (90..95)
+        { parameter::data p("FlangerMode", { 0.0, 2.0 }); registerCallback<90>(p); p.setDefaultValue(0.0); data.add(std::move(p)); }
+        { parameter::data p("FlangerRate", { 0.05, 10.0 }); registerCallback<91>(p); p.setDefaultValue(0.4); data.add(std::move(p)); }
+        { parameter::data p("FlangerDepth", { 0.0, 1.0 }); registerCallback<92>(p); p.setDefaultValue(0.6); data.add(std::move(p)); }
+        { parameter::data p("FlangerManual", { 0.2, 10.0 }); registerCallback<93>(p); p.setDefaultValue(2.0); data.add(std::move(p)); }
+        { parameter::data p("FlangerFeedback", { -0.95, 0.95 }); registerCallback<94>(p); p.setDefaultValue(0.5); data.add(std::move(p)); }
+        { parameter::data p("FlangerMix", { 0.0, 1.0 }); registerCallback<95>(p); p.setDefaultValue(0.5); data.add(std::move(p)); }
+
+        // Phaser (96..101)
+        { parameter::data p("PhaserMode", { 0.0, 2.0 }); registerCallback<96>(p); p.setDefaultValue(1.0); data.add(std::move(p)); }
+        { parameter::data p("PhaserRate", { 0.05, 10.0 }); registerCallback<97>(p); p.setDefaultValue(0.5); data.add(std::move(p)); }
+        { parameter::data p("PhaserDepth", { 0.0, 1.0 }); registerCallback<98>(p); p.setDefaultValue(0.75); data.add(std::move(p)); }
+        { parameter::data p("PhaserCenter", { 100.0, 4000.0 }); registerCallback<99>(p); p.setDefaultValue(750.0); data.add(std::move(p)); }
+        { parameter::data p("PhaserFeedback", { -0.95, 0.95 }); registerCallback<100>(p); p.setDefaultValue(0.55); data.add(std::move(p)); }
+        { parameter::data p("PhaserMix", { 0.0, 1.0 }); registerCallback<101>(p); p.setDefaultValue(0.5); data.add(std::move(p)); }
+
+        // Wah (102..107)
+        { parameter::data p("WahMode", { 0.0, 2.0 }); registerCallback<102>(p); p.setDefaultValue(0.0); data.add(std::move(p)); }
+        { parameter::data p("WahPedal", { 0.0, 1.0 }); registerCallback<103>(p); p.setDefaultValue(0.5); data.add(std::move(p)); }
+        { parameter::data p("WahQ", { 0.5, 2.0 }); registerCallback<104>(p); p.setDefaultValue(1.0); data.add(std::move(p)); }
+        { parameter::data p("WahRange", { 0.2, 1.5 }); registerCallback<105>(p); p.setDefaultValue(1.0); data.add(std::move(p)); }
+        { parameter::data p("WahRate", { 0.1, 10.0 }); registerCallback<106>(p); p.setDefaultValue(2.0); data.add(std::move(p)); }
+        { parameter::data p("WahMix", { 0.0, 1.0 }); registerCallback<107>(p); p.setDefaultValue(1.0); data.add(std::move(p)); }
     }
 
 private:
-    int activeModule = 0; // 0=Empty, 1=Overdrive, 2=Amp, 3=Cab, 4=Reverb, 5=Delay, 6=Chorus, 7=Ringmod, 8=Pitch, 9=Comp, 10=MBC, 11=EQ, 12=Clipper
+    int activeModule = 0; // 0=Empty, 1=Overdrive, 2=Amp, 3=Cab, 4=Reverb, 5=Delay, 6=Chorus, 7=Ringmod, 8=Pitch, 9=Comp, 10=MBC, 11=EQ, 12=Clipper, 13=Flanger, 14=Phaser, 15=Wah
 
     project::overdrive<NV> od;
     project::amp<NV> ampNode;
@@ -818,6 +878,9 @@ private:
     project::compressor<NV> compNode;
     project::multiband<NV> mbcNode;
     project::clipper<NV> clipperNode;
+    project::flanger<NV> flangerNode;
+    project::phaser<NV> phaserNode;
+    project::wah<NV> wahNode;
 };
 
 } // namespace project
