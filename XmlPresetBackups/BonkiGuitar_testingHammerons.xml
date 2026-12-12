@@ -9,7 +9,7 @@
         <Processor Type="ScriptProcessor" ID="Interface" Bypassed="0" NumAudioFiles="2">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptSlider" id="HandPositionFretForceKnob" value="2.0"/>
+            <Control type="ScriptSlider" id="HandPositionFretForceKnob" value="1.0"/>
             <Control type="ScriptSlider" id="StringForceKnob" value="1.0"/>
             <Control type="ScriptComboBox" id="FrettingEngineComboBox" value="1.0"/>
             <Control type="ScriptSlider" id="VibratoDepthKnob" value="0.0"/>
@@ -78,14 +78,15 @@
             <Control type="ScriptSlider" id="knbPickStrength" value="0.0"/>
             <Control type="ScriptSlider" id="GuitarMorphKnob" value="0.0"/>
             <Control type="ScriptComboBox" id="cmbIr" value="1.0"/>
-            <Control type="ScriptSlider" id="PitchBendSmoothingKnob" value="108.8000030517578"/>
+            <Control type="ScriptSlider" id="PitchBendSmoothingKnob" value="51.0"/>
           </Content>
           <UIData>
             <ContentProperties DeviceType="Desktop">
               <Component type="ScriptImage" id="CreditsBG" x="0" y="-60" width="1020"
                          height="800" fileName="{PROJECT_FOLDER}Credits_BG.png" scale="0.699999988079071"/>
               <Component type="ScriptImage" id="PlayingModeBG" x="0" y="-60" width="1020"
-                         height="800" fileName="{PROJECT_FOLDER}Empty_BG.png" scale="0.699999988079071">
+                         height="800" fileName="{PROJECT_FOLDER}Empty_BG.png" scale="0.699999988079071"
+                         visible="0">
                 <Component type="ScriptImage" id="PlayingModeGuitarImg" x="10" y="160" width="1006"
                            height="314" parentComponent="PlayingModeBG" fileName="{PROJECT_FOLDER}Bonki_GuitarRender.png"/>
                 <Component type="ScriptPanel" id="StringFretMarkersPnl" x="0" y="0" width="1020"
@@ -763,19 +764,20 @@
                              height="15" width="10" text="FretBorderLowForced"/>
                   <Component type="ScriptImage" id="FretBorderLowForced" x="0" y="25" parentComponent="FretBorderPanel"
                              fileName="{PROJECT_FOLDER}PlayingMode_HandBorder_Forced.png"
-                             scale="0.25" height="15" width="10"/>
+                             scale="0.25" height="15" width="10" visible="0"/>
                   <Component type="ScriptImage" id="FretBorderHigh" x="132" y="25" parentComponent="FretBorderPanel"
                              fileName="{PROJECT_FOLDER}PlayingMode_HandBorder.png" scale="0.25"
                              height="15" width="10" text="FretBorderLowForced"/>
                   <Component type="ScriptImage" id="FretBorderHighForced" x="132" y="25" parentComponent="FretBorderPanel"
                              fileName="{PROJECT_FOLDER}PlayingMode_HandBorder_Forced.png"
-                             scale="0.25" height="15" width="10"/>
+                             scale="0.25" height="15" width="10" visible="0"/>
                   <Component type="ScriptImage" id="FretBorderCenter" x="66" y="23" parentComponent="FretBorderPanel"
                              fileName="{PROJECT_FOLDER}PlayingMode_HandCenter.png" height="15"
                              width="15" text="FretBorderLowForced" scale="0.4000000059604645"/>
                   <Component type="ScriptImage" id="FretBorderCenterForced" x="66" y="23"
                              parentComponent="FretBorderPanel" fileName="{PROJECT_FOLDER}PlayingMode_HandCenter_Forced.png"
-                             height="15" width="15" text="FretBorderLowForced" scale="0.4000000059604645"/>
+                             height="15" width="15" text="FretBorderLowForced" scale="0.4000000059604645"
+                             visible="0"/>
                   <Component type="ScriptImage" id="FretBorderLowForcedRef" x="496" y="25"
                              parentComponent="FretBorderPanel" fileName="{PROJECT_FOLDER}PlayingMode_HandBorder_Forced.png"
                              scale="0.25" height="15" width="10" visible="0"/>
@@ -1244,8 +1246,7 @@
                            itemColour="16777215" editable="0" alignment="left"/>
               </Component>
               <Component type="ScriptImage" id="FXRackBG" x="0" y="-60" width="1020" height="600"
-                         fileName="{PROJECT_FOLDER}Empty_BG.png" scale="0.699999988079071"
-                         visible="0">
+                         fileName="{PROJECT_FOLDER}Empty_BG.png" scale="0.699999988079071">
                 <Component type="ScriptedViewport" id="vptFXRack" parentComponent="FXRackBG"
                            x="20" y="60" width="980" height="412" scrollBarThickness="12"
                            autoHide="0" bgColour="0">
@@ -1260,7 +1261,7 @@
                                  max="20" saveInPreset="0"/>
                       <Component type="ScriptLabel" id="lblSlot0_Empty" parentComponent="pnlSlot0"
                                  x="10" y="165" width="168" height="30" text="Empty" editable="0"
-                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409"/>
+                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409" visible="0"/>
                       <Component type="ScriptPanel" id="pnlSlot0_Mod1" parentComponent="pnlSlot0"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
                                  itemColour2="0" visible="0">
@@ -2036,7 +2037,7 @@
                       </Component>
                       <Component type="ScriptPanel" id="pnlSlot0_Mod12" parentComponent="pnlSlot0"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
-                                 itemColour2="0" visible="0">
+                                 itemColour2="0">
                         <Component type="ScriptSlider" id="s0_Clipper_Gain" parentComponent="pnlSlot0_Mod12"
                                    x="14" y="4" width="32" height="32" max="24.0" stepSize="0.1000000014901161"
                                    suffix=" dB" showValuePopup="Below" scrollWheel="0" saveInPreset="0"
@@ -2247,7 +2248,7 @@
                                  max="20" saveInPreset="0"/>
                       <Component type="ScriptLabel" id="lblSlot1_Empty" parentComponent="pnlSlot1"
                                  x="10" y="165" width="168" height="30" text="Empty" editable="0"
-                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409"/>
+                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409" visible="0"/>
                       <Component type="ScriptPanel" id="pnlSlot1_Mod1" parentComponent="pnlSlot1"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
                                  itemColour2="0" visible="0">
@@ -2872,7 +2873,7 @@
                       </Component>
                       <Component type="ScriptPanel" id="pnlSlot1_Mod10" parentComponent="pnlSlot1"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
-                                 itemColour2="0" visible="0">
+                                 itemColour2="0">
                         <Component type="ScriptSlider" id="s1_MBC_LowXOver" parentComponent="pnlSlot1_Mod10"
                                    x="14" y="4" width="32" height="32" min="40.0" max="1000.0" stepSize="10.0"
                                    defaultValue="200.0" suffix=" Hz" showValuePopup="Below" scrollWheel="0"
@@ -3234,7 +3235,7 @@
                                  max="20" saveInPreset="0"/>
                       <Component type="ScriptLabel" id="lblSlot2_Empty" parentComponent="pnlSlot2"
                                  x="10" y="165" width="168" height="30" text="Empty" editable="0"
-                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409" visible="0"/>
+                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409"/>
                       <Component type="ScriptPanel" id="pnlSlot2_Mod1" parentComponent="pnlSlot2"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
                                  itemColour2="0" visible="0">
@@ -3318,7 +3319,7 @@
                       </Component>
                       <Component type="ScriptPanel" id="pnlSlot2_Mod2" parentComponent="pnlSlot2"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
-                                 itemColour2="0">
+                                 itemColour2="0" visible="0">
                         <Component type="ScriptComboBox" id="s2_Amp_Mode" parentComponent="pnlSlot2_Mod2"
                                    x="2" y="6" width="56" height="20" items="Clean&#10;Dirty&#10;NAM"
                                    max="3" saveInPreset="0"/>
@@ -4221,7 +4222,7 @@
                                  max="20" saveInPreset="0"/>
                       <Component type="ScriptLabel" id="lblSlot3_Empty" parentComponent="pnlSlot3"
                                  x="10" y="165" width="168" height="30" text="Empty" editable="0"
-                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409" visible="0"/>
+                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409"/>
                       <Component type="ScriptPanel" id="pnlSlot3_Mod1" parentComponent="pnlSlot3"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
                                  itemColour2="0" visible="0">
@@ -4302,7 +4303,7 @@
                       </Component>
                       <Component type="ScriptPanel" id="pnlSlot3_Mod2" parentComponent="pnlSlot3"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
-                                 itemColour2="0">
+                                 itemColour2="0" visible="0">
                         <Component type="ScriptComboBox" id="s3_Amp_Mode" parentComponent="pnlSlot3_Mod2"
                                    x="2" y="6" width="56" height="20" items="Clean&#10;Dirty&#10;NAM"
                                    max="3" saveInPreset="0"/>
@@ -11186,13 +11187,13 @@
                            filmstripImage="{PROJECT_FOLDER}General_Knob_Filmstrip.png" numStrips="100.0"
                            scaleFactor="0.25" mouseSensitivity="0.5"/>
               </Component>
-              <Component type="ScriptButton" id="btnSaveFullPreset" x="15" y="482" width="76"
-                         height="26" text="Save Preset" tooltip="Save full instrument preset (.preset)"
+              <Component type="ScriptButton" id="btnSaveFullPreset" x="0" y="482" width="60"
+                         height="26" text="Save" tooltip="Save full instrument preset (.preset)"
                          isMomentary="1" saveInPreset="0"/>
-              <Component type="ScriptButton" id="btnLoadFullPreset" x="96" y="482" width="76"
-                         height="26" text="Load Preset" tooltip="Load full instrument preset (.preset)"
+              <Component type="ScriptButton" id="btnLoadFullPreset" x="60" y="482" width="60"
+                         height="26" text="Load" tooltip="Load full instrument preset (.preset)"
                          isMomentary="1" saveInPreset="0"/>
-              <Component type="ScriptLabel" id="lblFullPresetName" x="176" y="482" width="80"
+              <Component type="ScriptLabel" id="lblFullPresetName" x="0" y="460" width="80"
                          height="26" text="new preset test.preset" editable="0" fontStyle="Italic"
                          textColour="4278190080"/>
               <Component type="ScriptButton" id="ShowPlayingModeButton" x="259" y="478"
@@ -11273,7 +11274,7 @@
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
         <Processor Type="HardcodedMasterFX" ID="modularSlot0" Bypassed="0" Network="slot"
-                   Module="0.0" ODMode="4.0" ODDrive="20.0" ODTone="0.05999999865889549"
+                   Module="12.0" ODMode="4.0" ODDrive="20.0" ODTone="0.05999999865889549"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="1.0" ODOutputGain="-9.699999809265137" ODMono="0.0" AmpMode="2.0"
                    AmpInputGain="11.19999980926514" AmpLow="4.199999809265137" AmpMid="-1.700000047683716"
@@ -11303,8 +11304,8 @@
                    FlangerDepth="0.6000000238418579" FlangerManual="2.0" FlangerFeedback="0.5"
                    FlangerMix="1.0" PhaserMode="1.0" PhaserRate="0.5" PhaserDepth="0.75"
                    PhaserCenter="750.0" PhaserFeedback="0.550000011920929" PhaserMix="0.5"
-                   WahMode="0.0" WahPedal="1.0" WahQ="1.200000047683716" WahRange="1.0"
-                   WahRate="2.0" WahMix="1.0">
+                   WahMode="0.0" WahPedal="0.5" WahQ="1.0" WahRange="1.0" WahRate="2.0"
+                   WahMix="1.0">
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
           <AudioFiles>
@@ -11321,7 +11322,7 @@
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
         <Processor Type="HardcodedMasterFX" ID="modularSlot1" Bypassed="0" Network="slot"
-                   Module="0.0" ODMode="5.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
+                   Module="10.0" ODMode="5.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="0.3300000131130219" ODOutputGain="-2.799999952316284"
                    ODMono="0.0" AmpMode="2.0" AmpInputGain="11.19999980926514" AmpLow="4.199999809265137"
@@ -11334,17 +11335,17 @@
                    ReverbMode="3.0" ReverbMix="0.2800000011920929" ReverbPreDelay="0.0"
                    ReverbRoomSize="1.0" ReverbDecay="0.6600000262260437" ReverbDampingFrequency="20000.0"
                    ReverbChorusDepth="0.0" DelayMode="2.0" DelayMix="0.4300000071525574"
-                   DelayTime="0.25" DelayFeedback="0.25" DelayDamping="8800.0" DelayModulation="0.300000011920929"
-                   DelayStereoWidth="0.5" ChorusMix="0.5" ChorusVoices="2.0" ChorusRate="2.0"
-                   ChorusDepth="0.5" ChorusFeedback="0.3799999952316284" ChorusDelayTime="10.0"
-                   ChorusTone="5900.0" RingmodMode="0.0" RingmodMix="0.4300000071525574"
-                   RingmodFrequency="217.0" RingmodDepth="0.5" RingmodLFORate="1.5"
-                   RingmodLFODepth="0.5" RingmodFilterFrequency="1100.0" PitchShiftPitch="0.0"
-                   PitchShiftMix="1.0" PitchShiftAlgorithm="2.0" CompThreshold="-18.0"
-                   CompRatio="14.5" CompAttack="20.0" CompRelease="40.0" CompOutputGain="13.0"
-                   CompMix="1.0" MBCLowXOver="200.0" MBCHighXOver="2500.0" MBCLowThreshold="-18.0"
-                   MBCLowRatio="3.0" MBCLowGain="0.0" MBCMidThreshold="-18.0" MBCMidRatio="3.0"
-                   MBCMidGain="0.0" MBCHighThreshold="-18.0" MBCHighRatio="3.0"
+                   DelayTime="0.6600000262260437" DelayFeedback="0.5" DelayDamping="5100.0"
+                   DelayModulation="0.300000011920929" DelayStereoWidth="0.5" ChorusMix="0.5"
+                   ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5" ChorusFeedback="0.3799999952316284"
+                   ChorusDelayTime="10.0" ChorusTone="5900.0" RingmodMode="0.0"
+                   RingmodMix="0.4300000071525574" RingmodFrequency="217.0" RingmodDepth="0.5"
+                   RingmodLFORate="1.5" RingmodLFODepth="0.5" RingmodFilterFrequency="1100.0"
+                   PitchShiftPitch="0.0" PitchShiftMix="1.0" PitchShiftAlgorithm="0.0"
+                   CompThreshold="-18.0" CompRatio="4.0" CompAttack="20.0" CompRelease="100.0"
+                   CompOutputGain="0.0" CompMix="1.0" MBCLowXOver="200.0" MBCHighXOver="2500.0"
+                   MBCLowThreshold="-18.0" MBCLowRatio="3.0" MBCLowGain="0.0" MBCMidThreshold="-18.0"
+                   MBCMidRatio="3.0" MBCMidGain="0.0" MBCHighThreshold="-18.0" MBCHighRatio="3.0"
                    MBCHighGain="0.0" MBCAttack="20.0" MBCRelease="100.0" MBCMix="1.0"
                    ClipperGain="0.0" ClipperCeiling="0.0" ClipperOutputGain="0.0"
                    ClipperMix="1.0" FlangerMode="0.0" FlangerRate="0.4000000059604645"
@@ -11368,8 +11369,8 @@
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
-        <Processor Type="HardcodedMasterFX" ID="modularSlot2" Bypassed="0" Network="slot"
-                   Module="2.0" ODMode="4.0" ODDrive="20.0" ODTone="0.05999999865889549"
+        <Processor Type="HardcodedMasterFX" ID="modularSlot2" Bypassed="1" Network="slot"
+                   Module="0.0" ODMode="4.0" ODDrive="20.0" ODTone="0.05999999865889549"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="1.0" ODOutputGain="-9.699999809265137" ODMono="0.0" AmpMode="2.0"
                    AmpInputGain="11.19999980926514" AmpLow="4.199999809265137" AmpMid="-1.700000047683716"
@@ -11416,8 +11417,8 @@
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
-        <Processor Type="HardcodedMasterFX" ID="modularSlot3" Bypassed="0" Network="slot"
-                   Module="2.0" ODMode="0.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
+        <Processor Type="HardcodedMasterFX" ID="modularSlot3" Bypassed="1" Network="slot"
+                   Module="0.0" ODMode="0.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="0.3300000131130219" ODOutputGain="-2.799999952316284"
                    ODMono="0.0" AmpMode="2.0" AmpInputGain="11.19999980926514" AmpLow="4.199999809265137"
@@ -11464,7 +11465,7 @@
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
-        <Processor Type="HardcodedMasterFX" ID="modularSlot4" Bypassed="0" Network="slot"
+        <Processor Type="HardcodedMasterFX" ID="modularSlot4" Bypassed="1" Network="slot"
                    Module="0.0" ODMode="1.0" ODDrive="0.1000000014901161" ODTone="0.7899999618530273"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="0.3300000131130219" ODOutputGain="3.576278686523438e-7"
@@ -11516,7 +11517,7 @@
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
-        <Processor Type="HardcodedMasterFX" ID="modularSlot5" Bypassed="0" Network="slot"
+        <Processor Type="HardcodedMasterFX" ID="modularSlot5" Bypassed="1" Network="slot"
                    Module="0.0" ODMode="0.0" ODDrive="5.0" ODTone="0.0" ODFoldAmount="2.0"
                    ODBits="16.0" ODSRReduction="1.0" ODCircuitBend="0.0" ODMix="1.0"
                    ODOutputGain="0.0" ODMono="0.0" AmpMode="1.0" AmpInputGain="0.0"
@@ -11938,7 +11939,7 @@
                         </Processor>
                         <Processor Type="PitchWheel" ID="SourcePitchBendModulator" Bypassed="0"
                                    Intensity="0.1666666716337204" Bipolar="1" UseTable="0.0" Inverted="0.0"
-                                   SmoothTime="108.8000030517578">
+                                   SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="SourceVibratoLFO" Bypassed="0" Intensity="0.0"
@@ -12084,7 +12085,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -12178,7 +12179,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -12324,7 +12325,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -12418,7 +12419,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -12564,7 +12565,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -12658,7 +12659,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -12804,7 +12805,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -12898,7 +12899,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -13044,7 +13045,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -13138,7 +13139,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -13284,7 +13285,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -13378,7 +13379,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -13524,7 +13525,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -13618,7 +13619,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -13764,7 +13765,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -13903,7 +13904,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -14049,7 +14050,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -14143,7 +14144,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -14289,7 +14290,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -14383,7 +14384,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -14529,7 +14530,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -14623,7 +14624,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -14769,7 +14770,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -14863,7 +14864,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -15009,7 +15010,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -15103,7 +15104,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -15249,7 +15250,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -15343,7 +15344,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -15489,7 +15490,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -15583,7 +15584,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -15729,7 +15730,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -15891,7 +15892,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -16031,7 +16032,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -16171,7 +16172,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -16311,7 +16312,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -16451,7 +16452,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -16591,7 +16592,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -16731,7 +16732,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -16871,7 +16872,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -17038,7 +17039,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -17176,7 +17177,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -17314,7 +17315,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -17452,7 +17453,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -17590,7 +17591,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -17728,7 +17729,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -17866,7 +17867,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -18004,7 +18005,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -18190,7 +18191,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -18328,7 +18329,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -18466,7 +18467,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -18604,7 +18605,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -18742,7 +18743,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -18880,7 +18881,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -19018,7 +19019,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -19156,7 +19157,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -19341,7 +19342,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -19488,7 +19489,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -19583,7 +19584,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -19730,7 +19731,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -19825,7 +19826,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -19972,7 +19973,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -20067,7 +20068,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -20214,7 +20215,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -20309,7 +20310,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -20456,7 +20457,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -20551,7 +20552,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -20698,7 +20699,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -20793,7 +20794,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -20940,7 +20941,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -21035,7 +21036,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -21182,7 +21183,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -21323,7 +21324,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -21470,7 +21471,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -21565,7 +21566,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -21712,7 +21713,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -21807,7 +21808,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -21954,7 +21955,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -22049,7 +22050,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -22196,7 +22197,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -22291,7 +22292,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -22438,7 +22439,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -22533,7 +22534,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -22680,7 +22681,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -22775,7 +22776,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -22922,7 +22923,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -23017,7 +23018,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -23164,7 +23165,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -23300,7 +23301,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -23446,7 +23447,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -23536,7 +23537,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -23682,7 +23683,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -23772,7 +23773,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -23918,7 +23919,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -24008,7 +24009,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -24154,7 +24155,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -24244,7 +24245,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -24390,7 +24391,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -24480,7 +24481,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -24626,7 +24627,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -24716,7 +24717,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -24862,7 +24863,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -24952,7 +24953,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -25098,7 +25099,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -25289,7 +25290,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -25435,7 +25436,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -25529,7 +25530,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -25675,7 +25676,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -25769,7 +25770,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -25915,7 +25916,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -26009,7 +26010,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -26155,7 +26156,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -26249,7 +26250,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -26395,7 +26396,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -26489,7 +26490,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -26635,7 +26636,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -26729,7 +26730,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -26875,7 +26876,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -26969,7 +26970,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -27115,7 +27116,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -27254,7 +27255,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -27400,7 +27401,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -27494,7 +27495,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -27640,7 +27641,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -27734,7 +27735,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -27880,7 +27881,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -27974,7 +27975,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -28120,7 +28121,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -28214,7 +28215,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -28360,7 +28361,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -28454,7 +28455,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -28600,7 +28601,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -28694,7 +28695,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -28840,7 +28841,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -28934,7 +28935,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -29080,7 +29081,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -29242,7 +29243,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -29382,7 +29383,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -29522,7 +29523,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -29662,7 +29663,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -29802,7 +29803,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -29942,7 +29943,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -30082,7 +30083,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -30222,7 +30223,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -30389,7 +30390,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -30527,7 +30528,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -30665,7 +30666,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -30803,7 +30804,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -30941,7 +30942,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -31079,7 +31080,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -31217,7 +31218,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -31355,7 +31356,7 @@
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                       Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                               <ChildProcessors/>
                             </Processor>
                             <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -31541,7 +31542,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -31679,7 +31680,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -31817,7 +31818,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -31955,7 +31956,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -32093,7 +32094,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -32231,7 +32232,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -32369,7 +32370,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -32507,7 +32508,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -32692,7 +32693,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -32839,7 +32840,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -32934,7 +32935,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -33081,7 +33082,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -33176,7 +33177,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -33323,7 +33324,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -33418,7 +33419,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -33565,7 +33566,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -33660,7 +33661,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -33807,7 +33808,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -33902,7 +33903,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -34049,7 +34050,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -34144,7 +34145,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -34291,7 +34292,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -34386,7 +34387,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -34533,7 +34534,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -34674,7 +34675,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -34821,7 +34822,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -34916,7 +34917,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -35063,7 +35064,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -35158,7 +35159,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -35305,7 +35306,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -35400,7 +35401,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -35547,7 +35548,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -35642,7 +35643,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -35789,7 +35790,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -35884,7 +35885,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -36031,7 +36032,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -36126,7 +36127,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -36273,7 +36274,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -36368,7 +36369,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -36515,7 +36516,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -36650,7 +36651,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -36796,7 +36797,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -36886,7 +36887,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -37032,7 +37033,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -37122,7 +37123,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -37268,7 +37269,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -37358,7 +37359,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -37504,7 +37505,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -37594,7 +37595,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -37740,7 +37741,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -37830,7 +37831,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -37976,7 +37977,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -38066,7 +38067,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -38212,7 +38213,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
@@ -38302,7 +38303,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="LFO" ID="VibratoLFO" Bypassed="0" Intensity="0.0" Bipolar="0"
@@ -38448,7 +38449,7 @@
                           <ChildProcessors/>
                         </Processor>
                         <Processor Type="PitchWheel" ID="PitchBendModulator" Bypassed="0" Intensity="0.1666666716337204"
-                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="108.8000030517578">
+                                   Bipolar="1" UseTable="0.0" Inverted="0.0" SmoothTime="51.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
