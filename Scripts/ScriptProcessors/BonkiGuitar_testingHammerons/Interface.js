@@ -14,6 +14,10 @@ reg i = 0;
  include("NoteRangeAndOpenStringNote.js");
  
  
+ const var TooltipLabel = Content.getComponent("TooltipLabel");
+ 
+ 
+ 
  Globals.g_resetNotes = false;
  
  Globals.g_frettingEngine = FrettingEngine.NATURAL;
@@ -206,6 +210,7 @@ for(i = 0; i < NUMOFSTRINGS * 2; i++){
   Content.makeFrontInterface(1020, 600);
 include("AltarFXWiring.js");
 include("PresetManager.js");
+include("KeyboardTooltips.js");
  
  
  
@@ -2057,6 +2062,10 @@ function onController()
 }
  function onTimer()
 {
+	
+	local keyTip = KeyboardTooltips.getHoveredTooltip();
+	TooltipLabel.set("text", keyTip != "" ? keyTip : Content.getCurrentTooltip());
+
 	local fretImgToControl = fretImages[StringType.STRING6][0];
 
 	
