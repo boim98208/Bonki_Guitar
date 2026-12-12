@@ -83,6 +83,32 @@ namespace AltarFX
         "Wah"
     ];
 
+    const var moduleKeys = [
+        "",
+        "overdrive",
+        "amp",
+        "cab",
+        "reverb",
+        "delay",
+        "chorus",
+        "ringmod",
+        "pitchshifter",
+        "compressor",
+        "multiband",
+        "",
+        "clipper",
+        "flanger",
+        "phaser",
+        "wah"
+    ];
+
+    var copiedFX = {
+        hasCopy: false,
+        module: 0,
+        params: {},
+        eqState: ""
+    };
+
     const var overdriveModeNames = ["Screamer", "Fuzz", "Rat", "Wavefolder", "Bitcrusher", "Glitch"];
     const var ampModeNames = ["Clean", "Dirty", "NAM"];
     const var reverbModeNames = ["Room", "Hall / Chamber", "Spring", "Ambient", "Shimmer"];
@@ -983,6 +1009,71 @@ namespace AltarFX
     // ==========================================
     const var controlMeta = {};
 
+    inline function loadSlotExternalFiles(slotIdx)
+    {
+        local mod = slotStates[slotIdx].module;
+        if (mod == 2 && slotStates[slotIdx].amp.Mode == 2.0 && slotStates[slotIdx].amp.namPath != "")
+            loadNAMModelFile(slotIdx, slotStates[slotIdx].amp.namPath, slotStates[slotIdx].amp.namName);
+
+        if (mod == 3)
+        {
+            if (slotStates[slotIdx].cab.cabAPath != "")
+                loadCabIRFile(slotIdx, false, slotStates[slotIdx].cab.cabAPath, slotStates[slotIdx].cab.cabAName);
+            if (slotStates[slotIdx].cab.cabBPath != "")
+                loadCabIRFile(slotIdx, true, slotStates[slotIdx].cab.cabBPath, slotStates[slotIdx].cab.cabBName);
+        }
+    }
+
+    inline function copySlotFX(slotIdx)
+    {
+        local mod = slotStates[slotIdx].module;
+
+        // Keep any previously copied FX if Copy FX is triggered on an Empty slot
+        if (mod != 0)
+        {
+            copiedFX.hasCopy = true;
+            copiedFX.module = mod;
+
+            local modKey = (mod >= 0 && mod < moduleKeys.length) ? moduleKeys[mod] : "";
+            copiedFX.params = (modKey != "") ? slotStates[slotIdx][modKey].clone() : {};
+            copiedFX.eqState = (mod == 11 && slotEQs[slotIdx] != 0) ? slotEQs[slotIdx].exportState() : "";
+        }
+
+        isUpdatingUI = true;
+        if (cmbSlots[slotIdx] != 0)
+            cmbSlots[slotIdx].setValue(mod + 1);
+        isUpdatingUI = false;
+    }
+
+    inline function pasteSlotFX(slotIdx)
+    {
+        local newMod = copiedFX.hasCopy ? copiedFX.module : 0;
+        slotStates[slotIdx].module = newMod;
+
+        if (newMod > 0 && newMod < moduleKeys.length)
+        {
+            local modKey = moduleKeys[newMod];
+            if (modKey != "")
+                slotStates[slotIdx][modKey] = copiedFX.params.clone();
+        }
+
+        pushSlotParamsToDSP(slotIdx, newMod);
+
+        if (newMod == 5 && slotStates[slotIdx].delay.DelayTempoSync > 0.5)
+            applySyncedDelayTime(slotIdx);
+
+        if (slotEQs[slotIdx] != 0)
+        {
+            if (newMod == 11 && copiedFX.eqState != "")
+                slotEQs[slotIdx].restoreState(copiedFX.eqState);
+            slotEQs[slotIdx].setBypassed(slotBypassed[slotIdx] || (newMod != 11));
+        }
+
+        loadSlotExternalFiles(slotIdx);
+        syncSlotUI(slotIdx);
+        updateDelayCompensation();
+    }
+
     inline function moveSlot(slotIdx, dir)
     {
         if (slotStates[slotIdx].module == 0)
@@ -1060,16 +1151,7 @@ namespace AltarFX
                 slotEQs[s].setBypassed(slotBypassed[s] || (mod != 11));
             }
 
-            if (mod == 2 && slotStates[s].amp.Mode == 2.0 && slotStates[s].amp.namPath != "")
-                loadNAMModelFile(s, slotStates[s].amp.namPath, slotStates[s].amp.namName);
-
-            if (mod == 3)
-            {
-                if (slotStates[s].cab.cabAPath != "")
-                    loadCabIRFile(s, false, slotStates[s].cab.cabAPath, slotStates[s].cab.cabAName);
-                if (slotStates[s].cab.cabBPath != "")
-                    loadCabIRFile(s, true, slotStates[s].cab.cabBPath, slotStates[s].cab.cabBName);
-            }
+            loadSlotExternalFiles(s);
 
             setSlotBypassed(s, slotBypassed[s]);
             syncSlotUI(s);
@@ -1094,6 +1176,16 @@ namespace AltarFX
         if (sel == 18) // Move Right
         {
             moveSlot(s, 1);
+            return;
+        }
+        if (sel == 19) // Copy FX
+        {
+            copySlotFX(s);
+            return;
+        }
+        if (sel == 20) // Paste FX
+        {
+            pasteSlotFX(s);
             return;
         }
 
@@ -1407,16 +1499,7 @@ namespace AltarFX
                         slotEQs[s].restoreState(preset.slotEQStates[s]);
                 }
 
-                if (mod == 2 && slotStates[s].amp.Mode == 2.0 && slotStates[s].amp.namPath != "")
-                    loadNAMModelFile(s, slotStates[s].amp.namPath, slotStates[s].amp.namName);
-
-                if (mod == 3)
-                {
-                    if (slotStates[s].cab.cabAPath != "")
-                        loadCabIRFile(s, false, slotStates[s].cab.cabAPath, slotStates[s].cab.cabAName);
-                    if (slotStates[s].cab.cabBPath != "")
-                        loadCabIRFile(s, true, slotStates[s].cab.cabBPath, slotStates[s].cab.cabBName);
-                }
+                loadSlotExternalFiles(s);
 
                 syncSlotUI(s);
             }
