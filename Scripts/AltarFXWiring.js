@@ -310,27 +310,160 @@ namespace AltarFX
             slotModPanels[s][m] = Content.getComponent("pnlSlot" + s + "_Mod" + m);
     }
 
-    // Paint subtle active vs bypassed / empty tint on each rectangle
+    // Render EmptyPedal_Bypass.png when empty/bypassed, EmptyPedal_Enabled.png when enabled
     inline function onSlotPanelPaint(g)
     {
         local idx = this.data.slotIdx;
         local isOff = isDefined(idx) ? (slotBypassed[idx] || slotStates[idx].module == 0) : true;
         local w = this.getWidth();
         local h = this.getHeight();
-        g.setColour(isOff ? 0xCC222226 : 0xFF33353D);
-        g.fillRoundedRectangle([0, 0, w, h], 6.0);
-        g.setColour(isOff ? 0xFF44444A : 0xFF666B78);
-        g.drawRoundedRectangle([0.5, 0.5, w - 1.0, h - 1.0], 6.0, 1.0);
+
+        local imgName = isOff ? "pedalBypass" : "pedalEnabled";
+        local imgW = isOff ? 251.0 : 253.0;
+        local imgH = isOff ? 560.0 : 573.0;
+
+        local drawW = h * (imgW / imgH);
+        if (drawW > w) drawW = w;
+        local dx = (w - drawW) * 0.5;
+
+        g.drawImage(imgName, [dx, 0.0, drawW, h], 0, 0);
     }
 
     for (var psIdx = 0; psIdx < NUM_SLOTS; psIdx++)
     {
         if (pnlSlots[psIdx] != 0)
         {
+            pnlSlots[psIdx].loadImage("{PROJECT_FOLDER}EmptyPedal_Bypass.png", "pedalBypass");
+            pnlSlots[psIdx].loadImage("{PROJECT_FOLDER}EmptyPedal_Enabled.png", "pedalEnabled");
             pnlSlots[psIdx].data.slotIdx = psIdx;
             pnlSlots[psIdx].setPaintRoutine(onSlotPanelPaint);
         }
     }
+
+    // ==========================================
+    // 3B. HAND-DRAWN COMBOBOX LOOK AND FEEL
+    // ==========================================
+    const var fxComboLAF = Content.createLocalLookAndFeel();
+
+    const var sketchBoxPath = Content.createPath();
+    sketchBoxPath.startNewSubPath(0.015, 0.08);
+    sketchBoxPath.quadraticTo(0.48, 0.02, 0.985, 0.07);
+    sketchBoxPath.quadraticTo(0.995, 0.50, 0.98, 0.93);
+    sketchBoxPath.quadraticTo(0.52, 0.98, 0.015, 0.94);
+    sketchBoxPath.quadraticTo(0.005, 0.50, 0.015, 0.06);
+
+    const var sketchAccentPath = Content.createPath();
+    sketchAccentPath.startNewSubPath(0.00, 0.04);
+    sketchAccentPath.quadraticTo(0.45, 0.08, 1.00, 0.03);
+    sketchAccentPath.startNewSubPath(0.02, 0.96);
+    sketchAccentPath.quadraticTo(0.55, 0.92, 0.99, 0.97);
+
+    const var sketchCaretPath = Content.createPath();
+    sketchCaretPath.startNewSubPath(0.0, 0.15);
+    sketchCaretPath.quadraticTo(0.28, 0.55, 0.50, 0.88);
+    sketchCaretPath.quadraticTo(0.74, 0.50, 1.0, 0.12);
+
+    const var sketchTickPath = Content.createPath();
+    sketchTickPath.startNewSubPath(0.08, 0.55);
+    sketchTickPath.quadraticTo(0.24, 0.78, 0.38, 0.90);
+    sketchTickPath.quadraticTo(0.64, 0.45, 0.94, 0.10);
+
+    inline function drawSketchBorder(g, x, y, w, h, mainCol, accentCol, mainThick)
+    {
+        g.setColour(accentCol);
+        g.drawPath(sketchAccentPath, [x, y, w, h], { Thickness: mainThick * 0.6, JointStyle: "curved", EndCapStyle: "rounded" });
+        g.setColour(mainCol);
+        g.drawPath(sketchBoxPath, [x + 0.5, y + 0.5, w - 1.0, h - 1.0], { Thickness: mainThick, JointStyle: "curved", EndCapStyle: "rounded" });
+    }
+
+    inline function onDrawHandComboBox(g, obj)
+    {
+        local a = obj.area;
+        local x = a[0];
+        local y = a[1];
+        local w = a[2];
+        local h = a[3];
+
+        local fillCol = obj.down ? 0xFFE2E2E2 : (obj.hover ? 0xFFF3F3F3 : 0xEBFFFFFF);
+        g.setColour(fillCol);
+        g.fillRoundedRectangle([x + 1.0, y + 1.0, w - 2.0, h - 2.0], 2.0);
+
+        drawSketchBorder(g, x + 0.5, y + 0.5, w - 1.0, h - 1.0, obj.hover ? 0xFF000000 : 0xFF1A1A1A, 0x551A1A1A, 1.5);
+
+        local isCompact = (w < 75.0);
+        local arrowW = isCompact ? 7.0 : 9.0;
+        local arrowH = isCompact ? 4.5 : 5.5;
+        local arrowX = x + w - (isCompact ? 11.5 : 15.0);
+        local arrowY = y + (h - arrowH) * 0.5;
+        g.setColour(obj.enabled ? 0xFF181818 : 0xFF777777);
+        g.drawPath(sketchCaretPath, [arrowX, arrowY, arrowW, arrowH], { Thickness: 1.5, JointStyle: "curved", EndCapStyle: "rounded" });
+
+        local textX = x + (isCompact ? 4.5 : 7.0);
+        local textW = w - (isCompact ? 16.5 : 24.0);
+        local fontSize = isCompact ? 11.5 : 14.5;
+        g.setFont("Shehroz", fontSize);
+        while (fontSize > 8.5 && g.getStringWidth(obj.text) > textW)
+        {
+            fontSize -= 0.5;
+            g.setFont("Shehroz", fontSize);
+        }
+        g.setColour(obj.enabled ? 0xFF141414 : 0xFF777777);
+        g.drawAlignedText(obj.text, [textX, y, textW, h], "left");
+    }
+
+    inline function onDrawHandPopupBg(g, obj)
+    {
+        local w = obj.width;
+        local h = obj.height;
+        g.setColour(0xFFFDFDFD);
+        g.fillRect([0.0, 0.0, w, h]);
+        drawSketchBorder(g, 1.0, 1.0, w - 2.0, h - 2.0, 0xFF1A1A1A, 0x441A1A1A, 1.5);
+    }
+
+    inline function onDrawHandPopupItem(g, obj)
+    {
+        local a = obj.area;
+        local x = a[0];
+        local y = a[1];
+        local w = a[2];
+        local h = a[3];
+
+        if (obj.isSeparator)
+        {
+            g.setColour(0x661A1A1A);
+            g.drawLine(x + 6.0, x + w - 6.0, y + h * 0.5, y + h * 0.5, 1.0);
+            return;
+        }
+
+        if (obj.isHighlighted)
+        {
+            g.setColour(0x1E000000);
+            g.fillRoundedRectangle([x + 3.0, y + 1.0, w - 6.0, h - 2.0], 2.0);
+            g.setColour(0x881A1A1A);
+            g.drawLine(x + 6.0, x + w - 6.0, y + h - 2.0, y + h - 2.0, 1.0);
+        }
+
+        if (obj.isTicked)
+        {
+            g.setColour(0xFF141414);
+            g.drawPath(sketchTickPath, [x + 6.0, y + (h - 9.0) * 0.5, 9.0, 9.0], { Thickness: 1.6, JointStyle: "curved", EndCapStyle: "rounded" });
+        }
+
+        local fontSize = 14.0;
+        local textW = w - 24.0;
+        g.setFont("Shehroz", fontSize);
+        while (fontSize > 9.5 && g.getStringWidth(obj.text) > textW)
+        {
+            fontSize -= 0.5;
+            g.setFont("Shehroz", fontSize);
+        }
+        g.setColour(obj.isActive ? 0xFF141414 : 0xFF888888);
+        g.drawAlignedText(obj.text, [x + 19.0, y, textW, h], "left");
+    }
+
+    fxComboLAF.registerFunction("drawComboBox", onDrawHandComboBox);
+    fxComboLAF.registerFunction("drawPopupMenuBackground", onDrawHandPopupBg);
+    fxComboLAF.registerFunction("drawPopupMenuItem", onDrawHandPopupItem);
 
     // ==========================================
     // 4. NAM & CAB IR LOADING PER SLOT
@@ -1329,6 +1462,7 @@ namespace AltarFX
         {
             controlMeta[cmbSlots[sIdx].get("id")] = { slot: sIdx };
             cmbSlots[sIdx].setControlCallback(onSlotModuleCombo);
+            cmbSlots[sIdx].setLocalLookAndFeel(fxComboLAF);
         }
 
         if (btnBypassSlots[sIdx] != 0)
@@ -1352,6 +1486,8 @@ namespace AltarFX
                     special: pSpec.special
                 };
                 comp.setControlCallback(onSlotParamControl);
+                if (pSpec.isCombo)
+                    comp.setLocalLookAndFeel(fxComboLAF);
             }
         }
 

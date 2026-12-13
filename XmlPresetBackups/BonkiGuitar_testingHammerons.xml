@@ -54,7 +54,7 @@
             <Control type="ScriptSlider" id="TremoloModulatorsDecay" value="0.0"/>
             <Control type="ScriptSlider" id="TremoloModulatorsTremolo" value="0.0"/>
             <Control type="ScriptSlider" id="TremoloModulatorsRelease" value="90.30000305175781"/>
-            <Control type="ScriptSlider" id="TremoloTimestretchKnob" value="1"/>
+            <Control type="ScriptSlider" id="TremoloTimestretchKnob" value="1.0"/>
             <Control type="ScriptButton" id="PurgeTremoloBtn" value="1.0"/>
             <Control type="ScriptSlider" id="TremoloModulatorsVolume" value="0.0"/>
             <Control type="ScriptSlider" id="TremoloVelToVolModulatorKnob" value="1.0"/>
@@ -70,9 +70,9 @@
             <Control type="ScriptSlider" id="knbGateThreshold" value="-24.0"/>
             <Control type="ScriptSlider" id="knbGateAttack" value="1.0"/>
             <Control type="ScriptSlider" id="knbGateRelease" value="40.0"/>
-            <Control type="ScriptButton" id="btnTranspose" value="0"/>
+            <Control type="ScriptButton" id="btnTranspose" value="0.0"/>
             <Control type="ScriptSlider" id="knbTranspose" value="0.0"/>
-            <Control type="ScriptButton" id="btnOctave" value="0"/>
+            <Control type="ScriptButton" id="btnOctave" value="0.0"/>
             <Control type="ScriptSlider" id="knbOctave" value="0.0"/>
             <Control type="ScriptSlider" id="knbChugStrength" value="0.0"/>
             <Control type="ScriptSlider" id="knbPickStrength" value="0.0"/>
@@ -1264,7 +1264,7 @@
                                  fontName="Shehroz" fontSize="22.0" textColour="4288256409" visible="0"/>
                       <Component type="ScriptPanel" id="pnlSlot0_Mod1" parentComponent="pnlSlot0"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
-                                 itemColour2="0">
+                                 itemColour2="0" visible="0">
                         <Component type="ScriptComboBox" id="s0_Overdrive_Mode" parentComponent="pnlSlot0_Mod1"
                                    x="2" y="6" width="56" height="20" items="Screamer&#10;Fuzz&#10;Rat&#10;Wavefolder&#10;Bitcrusher&#10;Glitch"
                                    max="6" saveInPreset="0"/>
@@ -1402,10 +1402,10 @@
                                    fontSize="10.5" fontStyle="Bold" textColour="4293322470"/>
                         <Component type="ScriptComboBox" id="s0_Amp_CleanToneStackMode" parentComponent="pnlSlot0_Mod2"
                                    x="62" y="112" width="56" height="20" items="Glass&#10;Pearl&#10;Diamond&#10;Zircon"
-                                   max="4" saveInPreset="0"/>
+                                   max="4" saveInPreset="0" visible="0"/>
                         <Component type="ScriptLabel" id="lbl_s0_Amp_CleanToneStackMode" parentComponent="pnlSlot0_Mod2"
                                    x="62" y="134" width="56" height="14" text="Clean" editable="0"
-                                   fontSize="10.5" fontStyle="Bold" textColour="4293322470"/>
+                                   fontSize="10.5" fontStyle="Bold" textColour="4293322470" visible="0"/>
                         <Component type="ScriptComboBox" id="s0_Amp_DirtyToneStackMode" parentComponent="pnlSlot0_Mod2"
                                    x="62" y="112" width="56" height="20" items="Slate&#10;Obsidian&#10;Amethyst&#10;Opal&#10;Sapphire&#10;Garnet"
                                    max="6" saveInPreset="0" visible="0"/>
@@ -1422,23 +1422,23 @@
                                    x="74" y="110" width="32" height="32" stepSize="0.009999999776482582"
                                    defaultValue="1.0" showValuePopup="Below" scrollWheel="0" saveInPreset="0"
                                    filmstripImage="{PROJECT_FOLDER}General_Knob_Filmstrip.png" numStrips="100.0"
-                                   scaleFactor="0.1599999964237213" mouseSensitivity="0.5" visible="0"/>
+                                   scaleFactor="0.1599999964237213" mouseSensitivity="0.5"/>
                         <Component type="ScriptLabel" id="lbl_s0_Amp_Slim" parentComponent="pnlSlot0_Mod2"
                                    x="62" y="144" width="56" height="14" text="NAM Slim" editable="0"
-                                   fontSize="10.5" fontStyle="Bold" textColour="4293322470" visible="0"/>
+                                   fontSize="10.5" fontStyle="Bold" textColour="4293322470"/>
                         <Component type="ScriptButton" id="s0_Amp_BrowseNAM" parentComponent="pnlSlot0_Mod2"
                                    x="4" y="175" width="84" height="22" text="Load NAM" isMomentary="1"
-                                   tooltip="Browse .nam / .json model" saveInPreset="0" visible="0"/>
+                                   tooltip="Browse .nam / .json model" saveInPreset="0"/>
                         <Component type="ScriptLabel" id="s0_Amp_NAMName" parentComponent="pnlSlot0_Mod2"
-                                   x="92" y="177" width="84" height="18" text="No Model" editable="0"
-                                   fontSize="10.0" textColour="4293322470" visible="0"/>
+                                   x="92" y="177" width="84" height="18" text="SinMix Soldano SLO100.nam"
+                                   editable="0" fontSize="10.0" textColour="4293322470"/>
                         <Component type="ScriptLabel" id="s0_Amp_ModeText" parentComponent="pnlSlot0_Mod2"
-                                   x="4" y="276" width="172" height="22" text="Mode: Clean" editable="0"
+                                   x="4" y="276" width="172" height="22" text="Mode: NAM" editable="0"
                                    fontName="Shehroz" fontSize="16.0" textColour="4293322470"/>
                       </Component>
                       <Component type="ScriptPanel" id="pnlSlot0_Mod3" parentComponent="pnlSlot0"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
-                                 itemColour2="0" visible="0">
+                                 itemColour2="0">
                         <Component type="ScriptSlider" id="s0_Cab_Mix" parentComponent="pnlSlot0_Mod3"
                                    x="14" y="4" width="32" height="32" stepSize="0.009999999776482582"
                                    suffix=" %" showValuePopup="Below" scrollWheel="0" saveInPreset="0"
@@ -2248,7 +2248,7 @@
                                  max="20" saveInPreset="0"/>
                       <Component type="ScriptLabel" id="lblSlot1_Empty" parentComponent="pnlSlot1"
                                  x="10" y="165" width="168" height="30" text="Empty" editable="0"
-                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409"/>
+                                 fontName="Shehroz" fontSize="22.0" textColour="4288256409" visible="0"/>
                       <Component type="ScriptPanel" id="pnlSlot1_Mod1" parentComponent="pnlSlot1"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
                                  itemColour2="0" visible="0">
@@ -2731,7 +2731,7 @@
                       </Component>
                       <Component type="ScriptPanel" id="pnlSlot1_Mod7" parentComponent="pnlSlot1"
                                  x="4" y="36" width="180" height="304" bgColour="0" itemColour="0"
-                                 itemColour2="0" visible="0">
+                                 itemColour2="0">
                         <Component type="ScriptComboBox" id="s1_Ringmod_RingmodMode" parentComponent="pnlSlot1_Mod7"
                                    x="2" y="6" width="56" height="20" items="Sine&#10;Square&#10;Saw&#10;Envelope"
                                    max="4" saveInPreset="0"/>
@@ -11278,13 +11278,13 @@
           <ChildProcessors/>
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
-        <Processor Type="HardcodedMasterFX" ID="modularSlot0" Bypassed="0" Network="slot"
-                   Module="1.0" ODMode="0.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
+        <Processor Type="HardcodedMasterFX" ID="modularSlot0" Bypassed="1" Network="slot"
+                   Module="3.0" ODMode="0.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="0.3300000131130219" ODOutputGain="-2.799999952316284"
                    ODMono="0.0" AmpMode="2.0" AmpInputGain="11.19999980926514" AmpLow="4.199999809265137"
                    AmpMid="-1.700000047683716" AmpHigh="3.700000047683716" AmpPresence="0.0"
-                   AmpOutputGain="-12.10000038146973" AmpSlim="1.0" AmpCleanToneStackMode="1.0"
+                   AmpOutputGain="-12.10000038146973" AmpSlim="0.0" AmpCleanToneStackMode="1.0"
                    AmpDirtyToneStackMode="1.0" AmpDistortionMode="0.0" AmpMono="0.0"
                    CabMix="0.0" CabAGain="0.0" CabAPan="0.0" CabAAxis="0.0" CabADistance="20000.0"
                    CabADelay="0.0" CabBGain="0.0" CabBPan="0.0" CabBAxis="0.0" CabBDistance="20000.0"
@@ -11327,10 +11327,10 @@
           <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
         </Processor>
         <Processor Type="HardcodedMasterFX" ID="modularSlot1" Bypassed="0" Network="slot"
-                   Module="0.0" ODMode="5.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
+                   Module="7.0" ODMode="5.0" ODDrive="3.400000095367432" ODTone="0.05999999865889549"
                    ODFoldAmount="1.0" ODBits="8.0" ODSRReduction="16.0" ODCircuitBend="0.0"
                    ODMix="0.3300000131130219" ODOutputGain="-2.799999952316284"
-                   ODMono="0.0" AmpMode="2.0" AmpInputGain="11.19999980926514" AmpLow="4.199999809265137"
+                   ODMono="0.0" AmpMode="0.0" AmpInputGain="11.19999980926514" AmpLow="4.199999809265137"
                    AmpMid="-1.700000047683716" AmpHigh="3.700000047683716" AmpPresence="0.0"
                    AmpOutputGain="-12.10000038146973" AmpSlim="1.0" AmpCleanToneStackMode="1.0"
                    AmpDirtyToneStackMode="1.0" AmpDistortionMode="0.0" AmpMono="0.0"
@@ -11341,9 +11341,9 @@
                    ReverbRoomSize="1.0" ReverbDecay="0.6600000262260437" ReverbDampingFrequency="20000.0"
                    ReverbChorusDepth="0.0" DelayMode="2.0" DelayMix="0.4300000071525574"
                    DelayTime="0.6600000262260437" DelayFeedback="0.5" DelayDamping="5100.0"
-                   DelayModulation="0.300000011920929" DelayStereoWidth="0.5" ChorusMix="0.5"
+                   DelayModulation="0.300000011920929" DelayStereoWidth="0.5" ChorusMix="1.0"
                    ChorusVoices="2.0" ChorusRate="2.0" ChorusDepth="0.5" ChorusFeedback="0.3799999952316284"
-                   ChorusDelayTime="10.0" ChorusTone="5900.0" RingmodMode="0.0"
+                   ChorusDelayTime="36.5" ChorusTone="5900.0" RingmodMode="0.0"
                    RingmodMix="0.4300000071525574" RingmodFrequency="217.0" RingmodDepth="0.5"
                    RingmodLFORate="1.5" RingmodLFODepth="0.5" RingmodFilterFrequency="1100.0"
                    PitchShiftPitch="0.0" PitchShiftMix="1.0" PitchShiftAlgorithm="0.0"
@@ -11850,7 +11850,7 @@
                     <Processor Type="MidiMuter" ID="LeftSusContainerMute" Bypassed="0">
                       <ChildProcessors/>
                       <Content>
-                        <Control type="ScriptButton" id="ignoreButton" value="1.0"/>
+                        <Control type="ScriptButton" id="ignoreButton" value="0.0"/>
                         <Control type="ScriptButton" id="fixStuckNotes" value="1.0"/>
                       </Content>
                     </Processor>
@@ -12152,7 +12152,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -12392,7 +12392,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -12632,7 +12632,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -12872,7 +12872,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -13112,7 +13112,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -13352,7 +13352,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -13592,7 +13592,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -19314,7 +19314,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -19556,7 +19556,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -19798,7 +19798,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -20040,7 +20040,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -20282,7 +20282,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -20524,7 +20524,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -20766,7 +20766,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -21008,7 +21008,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -25203,7 +25203,7 @@
                     <Processor Type="MidiMuter" ID="RightSusContainerMute" Bypassed="0">
                       <ChildProcessors/>
                       <Content>
-                        <Control type="ScriptButton" id="ignoreButton" value="1.0"/>
+                        <Control type="ScriptButton" id="ignoreButton" value="0.0"/>
                         <Control type="ScriptButton" id="fixStuckNotes" value="1.0"/>
                       </Content>
                     </Processor>
@@ -25263,7 +25263,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -25503,7 +25503,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -25743,7 +25743,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -25983,7 +25983,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -26223,7 +26223,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -26463,7 +26463,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -26703,7 +26703,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -26943,7 +26943,7 @@
                         <Processor Type="AHDSR" ID="SusAHDSR" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.4959999918937683" DecayCurve="0.0"
                                    Attack="9.069999694824219" AttackLevel="0.0" Hold="10.0" Decay="1.0"
-                                   Sustain="0.0" Release="38.04982376098633" EcoMode="1.0">
+                                   Sustain="0.0" Release="26.8799991607666" EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors/>
@@ -32665,7 +32665,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -32907,7 +32907,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -33149,7 +33149,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -33391,7 +33391,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -33633,7 +33633,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -33875,7 +33875,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -34117,7 +34117,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
@@ -34359,7 +34359,7 @@
                         <Processor Type="AHDSR" ID="PowerChordSusAHDSR" Bypassed="0" Monophonic="0.0"
                                    Retrigger="1.0" Intensity="1.0" AttackCurve="0.4959999918937683"
                                    DecayCurve="0.0" Attack="9.069999694824219" AttackLevel="0.0"
-                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="38.04982376098633"
+                                   Hold="10.0" Decay="1.0" Sustain="0.0" Release="26.8799991607666"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
